@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>Pedagogía antirracista y justicia curricular en la escuela</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing tokens + 2. Paleta cromática inclusiva y sobria solicitada */
+  --background: #F8FAFC;               /* marfil cálido / fondo base */
+  --surface-container-low: #FFFFFF;    /* tarjetas y paneles limpios */
+  --surface-container: #F1EFE9;        /* piedra cálida para bandas de contexto */
+  --surface-container-high: #E5E1D8;   /* hover y encabezados de tabla */
+
+  /* Tintas */
+  --on-surface: #1E293B;               /* grafito pizarra: titulares y texto principal */
+  --on-surface-variant: #475569;       /* pizarra medio: subtítulos y leyendas */
+
+  /* Reglas y bordes */
+  --outline: #1E293B;                  /* grafito pizarra para filetes de sección */
+  --outline-variant: #D6D3CB;          /* borde sutil piedra */
+
+  /* Acentos principales */
+  --primary: #1E293B;                  /* grafito pizarra */
+  --on-primary: #F8FAFC;
+  --primary-container: #D97706;        /* ocre dorado: insignia dossier y acento focal */
+  --on-primary-container: #1E293B;     /* grafito sobre ocre (contraste accesible) */
+  --primary-wash: #FEF3C7;             /* lavado ocre suave */
+
+  --secondary: #9A3412;                /* terracota oscuro: acento crítico y subtítulos */
+  --on-secondary: #FFFFFF;
+  --secondary-container: #FFEDD5;      /* lavado terracota suave */
+  --on-secondary-container: #7C2D12;
+
+  --tertiary: #92400E;                 /* ámbar oscuro seguro para texto sobre marfil */
+  --emerald: #059669;                  /* esmeralda afirmativo */
+  --positive: #047857;                 /* esmeralda texto AA sobre marfil/blanco */
+  --positive-container: #ECFDF5;
+  --on-positive-container: #065F46;
+  --warning: #B45309;                  /* ocre advertencia AA */
+  --warning-container: #FFFBEB;
+  --error: #991B1B;                    /* rojo alerta crítico */
+  --error-container: #FEF2F2;
+  --on-error: #FFFFFF;
+
+  /* Series de datos */
+  --data-1: #1E293B;                   /* grafito pizarra */
+  --data-2: #9A3412;                   /* terracota oscuro */
+  --data-3: #D97706;                   /* ocre dorado */
+  --data-4: #059669;                   /* esmeralda afirmativo */
+  --data-context: #CBD5E1;
+
+  /* Tipografía */
+  --font-headline: 'Source Serif 4', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  /* Forma */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.5rem;
+  --badge-radius: 2px;
+
+  /* Efectos */
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --shadow-soft: 0 2px 10px rgb(30 41 59 / 0.04);
+  --shadow-raised: 0 8px 24px rgb(30 41 59 / 0.08);
+  --nav-surface: rgb(248 250 252 / 0.96);
+  --nav-shadow: 0 4px 14px rgb(30 41 59 / 0.06);
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 3. Tokens compartidos */
+  --focus: #D97706;
+
+  /* Escala tipográfica (Narrative) */
+  --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.5rem);
+  --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --label-size: 0.75rem;
+
+  /* Espaciado (base 4pt) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 3.75rem;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 140ms;
+  --dur-short: 240ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; margin: 0; padding: 0; }
+body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Contenedor principal */
+.portal-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+}
+.portal-shell * { min-width: 0; }
+
+/* Masthead académico estático */
+.masthead {
+  background: var(--surface-container-low);
+  border-bottom: var(--section-rule);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+.masthead-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--badge-radius);
+}
+.dossier-pill.is-emerald {
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+  border: 1px solid var(--emerald);
+}
+.dossier-pill.is-terracotta {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border: 1px solid var(--secondary);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.08;
+  letter-spacing: var(--heading-tracking);
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm);
+  max-width: 24ch;
+}
+.hero-standfirst {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: 0 0 var(--space-lg);
+  max-width: 70ch;
+  line-height: 1.45;
+}
+.hero-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-soft);
+}
+.figure-card.is-tinted {
+  background: var(--surface-container);
+  border-top: 2px solid var(--outline);
+}
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tertiary);
+  margin-bottom: var(--space-xs);
+  display: block;
+  font-weight: 600;
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs);
+}
+.kpi-note {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Barra de navegación superior fija (sticky) */
+.portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--nav-surface);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--outline);
+  box-shadow: var(--nav-shadow);
+}
+.portal-nav-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--rounded);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.nav-link:hover {
+  background: var(--surface-container);
+  border-color: var(--outline-variant);
+}
+.nav-link.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.nav-num {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+.nav-progress-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-positive-container);
+  background: var(--positive-container);
+  border: 1px solid var(--emerald);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--rounded);
+}
+
+/* Secciones principales */
+.portal-section {
+  padding-top: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+  scroll-margin-top: 76px;
+}
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.15;
+  letter-spacing: var(--heading-tracking);
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs);
+}
+.section-lead {
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  max-width: 72ch;
+  margin: 0;
+}
+
+/* Sub-bloques de Zona */
+.zone-block {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--outline-variant);
+}
+.zone-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.zone-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--secondary);
+  font-weight: 600;
+}
+.zone-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--on-surface);
+  margin: 0.2rem 0 0;
+}
+
+/* Zona A Infografía 1: Iceberg interactivo */
+.iceberg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.iceberg-svg-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-soft);
+}
+.iceberg-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.iceberg-layer {
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.iceberg-layer:hover { opacity: 0.92; }
+.iceberg-layer-btn-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+.layer-tab-btn {
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.layer-tab-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.iceberg-detail-stack {
+  display: grid;
+  gap: var(--space-md);
+}
+.chart-container {
+  position: relative;
+  min-height: 220px;
+  width: 100%;
+}
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.meta-chip {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--badge-radius);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+}
+
+/* Zona B Infografía 1: Laboratorio de Deconstrucción Discursiva */
+.phrase-selector-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.phrase-btn {
+  min-height: 52px;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--rounded-lg);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.phrase-btn:hover {
+  background: var(--surface-container);
+}
+.phrase-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-soft);
+}
+.phrase-btn-code {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 0.15rem;
+}
+.phrase-btn-title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.quadrant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.quadrant-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  border-top: 3px solid var(--outline);
+}
+.quadrant-card.q-colonial { border-top-color: var(--secondary); }
+.quadrant-card.q-impact { border-top-color: var(--primary-container); }
+.quadrant-card.q-restorative {
+  border-top-color: var(--emerald);
+  background: var(--positive-container);
+}
+.quadrant-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+  display: inline-block;
+  font-weight: 600;
+}
+.quadrant-quote {
+  font-family: var(--font-headline);
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--secondary);
+  margin: var(--space-xs) 0 var(--space-sm);
+}
+
+/* Zona C Infografía 1: Vitrina Semiótica */
+.semiotic-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.pill-btn {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.pill-btn:hover { background: var(--surface-container); }
+.pill-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.semiotic-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.semiotic-pane {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.semiotic-pane.is-hegemonic {
+  border-left: 4px solid var(--secondary);
+}
+.semiotic-pane.is-counter {
+  border-left: 4px solid var(--emerald);
+}
+.semiotic-visual-box {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border: 1px solid var(--outline-variant);
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Infografía 2 — Zona A: Semáforo de Convivencia */
+.stoplight-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.stoplight-selector {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+.signal-btn {
+  min-height: 64px;
+  padding: var(--space-md);
+  border-radius: var(--rounded-lg);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.signal-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  border: 2px solid var(--outline);
+}
+.signal-dot.is-red { background: var(--secondary); }
+.signal-dot.is-yellow { background: var(--primary-container); }
+.signal-dot.is-green { background: var(--emerald); }
+.signal-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-soft);
+}
+.signal-btn.is-active .signal-sub { color: var(--surface-container-high); }
+.signal-sub {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  display: block;
+}
+.protocol-steps {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.protocol-step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  padding: var(--space-md);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  border-left: 3px solid var(--outline);
+}
+.step-index {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rounded);
+}
+
+/* Infografía 2 — Zona B: Matriz Curricular CEA */
+.cea-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-soft);
+}
+.cea-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.cea-subcard {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+/* Infografía 2 — Zona C: Autodiagnóstico del Clima Antirracista */
+.diagnostic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.indicator-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.indicator-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.indicator-q {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin: 0 0 var(--space-sm);
+  color: var(--on-surface);
+}
+.scale-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.scale-opt {
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.scale-opt.is-selected {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.score-sidebar {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: 3px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  position: sticky;
+  top: 76px;
+}
+.score-big {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  margin: var(--space-md) 0;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--emerald);
+  transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+/* Infografía 2 — Zona D: Flujograma 5 Fases Justicia Restaurativa */
+.flow-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.flow-node {
+  min-height: 92px;
+  padding: var(--space-md);
+  border-radius: var(--rounded-lg);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.flow-node:hover { background: var(--surface-container); }
+.flow-node.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-raised);
+}
+.flow-node-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--secondary);
+}
+.flow-node.is-active .flow-node-num { color: var(--primary-container); }
+.flow-detail-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-left: 4px solid var(--primary-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Infografía 2 — Zona E: Decálogo */
+.decalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.decalogue-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.decalogue-card:hover { box-shadow: var(--shadow-soft); }
+.decalogue-card.is-adopted {
+  background: var(--positive-container);
+  border-color: var(--emerald);
+}
+.decalogue-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Sección 3: Encuesta Diagnóstica */
+.survey-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.methodology-box {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: 3px solid var(--secondary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.dual-phase-card {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+}
+.form-url-box {
+  background: var(--surface-container);
+  border: 1.5px dashed var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.mono-url {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  word-break: break-all;
+}
+.btn-primary {
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-secondary {
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.btn-secondary:hover { background: var(--surface-container); }
+
+/* Sección 4: Marco Teórico y Referencias */
+.framework-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.bib-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 260px;
+}
+.input-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+.text-input {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+}
+.bib-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.bib-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: start;
+}
+.bib-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--secondary);
+}
+.bib-apa {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
+}
+.inline-feedback {
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  color: var(--positive);
+  margin-top: var(--space-xs);
+  min-height: 1.25em;
+}
+
+.portal-footer {
+  border-top: var(--section-rule);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-2xl);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .iceberg-layout,
+  .semiotic-comparison,
+  .stoplight-shell,
+  .diagnostic-layout,
+  .flow-detail-card,
+  .survey-grid {
+    grid-template-columns: 1fr;
+  }
+  .flow-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .score-sidebar {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .portal-shell { padding: var(--space-md); }
+  .masthead { padding: var(--space-lg) var(--space-md); }
+  .quadrant-grid { grid-template-columns: 1fr; }
+  .flow-stepper { grid-template-columns: 1fr; }
+  .bib-item { grid-template-columns: 1fr; gap: var(--space-xs); }
+  .scale-group { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Ajustes de la versión corregida */
+.audience {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--section-rule);
+}
+.ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.index-num { font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; letter-spacing: 0.06em; color: var(--secondary); }
+.bib-apa { overflow-wrap: anywhere; }
+a.btn-primary, a.btn-secondary { text-decoration: none; }
+a.mono-url { color: var(--on-surface); }
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.iceberg-layer:focus { outline: none; }
+.iceberg-layer:focus-visible polygon { stroke: var(--focus); stroke-width: 4; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="audience">Público: docentes, orientadores y directivos (básica y media)</p>
+
+    <h1 class="hero-title">Pedagogía antirracista y justicia curricular en la escuela</h1>
+    <p class="hero-standfirst">
+      Portal interactivo de diagnóstico sociosemiótico, intervención convivencial y transversalización de la Cátedra de Estudios Afrocolombianos (CEA), fundamentado en evidencia empírica y análisis crítico del discurso escolar.
+    </p>
+
+    <div class="hero-kpi-grid">
+      <article class="figure-card">
+        <span class="kpi-label">Diagnóstico escolar · Centro de Estudios Afrodiaspóricos [CEAF] (2016)</span>
+        <h2 class="kpi-value">Resistencia, apatía y apodos</h2>
+        <p class="kpi-note">En las instituciones oficiales de Cali, el conocimiento de la Cátedra es “intermedio-bajo” (CEAF, 2016, p. 1). El informe también registra resistencia y apatía de algunos docentes y directivos ante la afrocolombianidad, y apodos que descalifican a estudiantes afrocolombianos por su apariencia física.</p>
+      </article>
+      <article class="figure-card">
+        <span class="kpi-label">Brecha estructural · Alcaldía de Santiago de Cali (2024) y Viáfara López (2017)</span>
+        <h2 class="kpi-value">Raza, clase y territorio</h2>
+        <p class="kpi-note">El 70 % de la población afrodescendiente de Cali vive en las comunas 13, 14, 15, 16 y 21 (Alcaldía de Santiago de Cali, 2024). En Colombia, las oportunidades de ascenso social dependen de la clase de origen y son menores para las personas de piel más oscura (Viáfara López, 2017).</p>
+      </article>
+      <article class="figure-card">
+        <span class="kpi-label">Currículo oculto · Castillo Guzmán (2011)</span>
+        <h2 class="kpi-value">Folclorización y subalternidad</h2>
+        <p class="kpi-note">Los textos escolares tienden a invisibilizar la agencia histórica y científica afrocolombiana y a reducirla al folclor, el deporte o la esclavización (Castillo Guzmán, 2011).</p>
+      </article>
+      <article class="figure-card is-tinted">
+        <span class="kpi-label">Mandato normativo · Decreto 1122 de 1998</span>
+        <h2 class="kpi-value">Obligatoria en Sociales, transversal por proyectos</h2>
+        <p class="kpi-note">La Cátedra se desarrolla en el área de Ciencias Sociales y también puede integrarse a las demás áreas mediante proyectos pedagógicos (Ministerio de Educación Nacional de Colombia, 1998). Llevarla a todo el currículo apuesta por una educación respetuosa de la diversidad cultural (De Zubiría Samper, 2006).</p>
+      </article>
+    </div>
+  </div>
+</header>
+
+<nav class="portal-nav" aria-label="Navegación principal del portal">
+  <div class="portal-nav-inner">
+    <div class="nav-links" id="nav-links">
+      <a href="#infografia-1" class="nav-link is-active" data-section="infografia-1">
+        <span class="nav-num">01</span>
+        <span>Infografía 1: Diagnóstico</span>
+      </a>
+      <a href="#infografia-2" class="nav-link" data-section="infografia-2">
+        <span class="nav-num">02</span>
+        <span>Infografía 2: Ruta de acción</span>
+      </a>
+      <a href="#encuesta-diagnostica" class="nav-link" data-section="encuesta-diagnostica">
+        <span class="nav-num">03</span>
+        <span>Prueba de entrada y salida</span>
+      </a>
+      <a href="#marco-referencias" class="nav-link" data-section="marco-referencias">
+        <span class="nav-num">04</span>
+        <span>Marco teórico y referencias</span>
+      </a>
+    </div>
+    <div class="nav-progress-badge" id="nav-progress-badge">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span id="nav-progress-text">Autodiagnóstico: 0/8 · Decálogo: 0/10</span>
+    </div>
+  </div>
+</nav>
+
+<main class="portal-shell">
+
+  <!-- =========================================================
+       SECCIÓN 1 · INFOGRAFÍA 1: DIAGNÓSTICO
+       ========================================================= -->
+  <section id="infografia-1" class="portal-section" aria-labelledby="title-infografia-1">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">Infografía 1</span>
+        <span class="dossier-meta">Diagnóstico y manifestaciones del racismo escolar</span>
+      </div>
+      <span class="dossier-meta">Evidencia: CEAF (2016) · Alcaldía de Santiago de Cali (2024) · Viáfara López (2017) · Castillo Guzmán (2011)</span>
+    </div>
+
+    <div class="section-header">
+      <h2 id="title-infografia-1" class="section-title">Diagnóstico sociosemiótico del racismo en el entorno escolar</h2>
+      <p class="section-lead">
+        El racismo escolar opera simultáneamente en actos explícitos observables y en estructuras simbólicas naturalizadas. Explore las tres capas del iceberg, deconstruya discursos cotidianos del aula y contraste las representaciones de los textos escolares.
+      </p>
+    </div>
+
+    <!-- ZONA A · El Iceberg del Racismo Escolar -->
+    <div class="zone-block" id="zona-1a">
+      <div class="zone-heading-row">
+        <div>
+          <span class="zone-kicker">Zona A · Topografía del fenómeno</span>
+          <h3 class="zone-title">El iceberg del racismo escolar: lo visible y lo sumergido</h3>
+        </div>
+        <span class="dossier-meta">Seleccione una capa para inspeccionar indicadores</span>
+      </div>
+
+      <div class="iceberg-layout">
+        <div class="iceberg-svg-card">
+          <svg class="iceberg-svg" viewBox="0 0 460 390" role="img" aria-label="Diagrama interactivo del iceberg del racismo escolar por capas">
+            <!-- Cielo cálido -->
+            <rect x="0" y="0" width="460" height="128" fill="#F1EFE9" rx="6"/>
+            <!-- Océano profundo -->
+            <rect x="0" y="128" width="460" height="262" fill="#E2E8F0" rx="6"/>
+            <rect x="0" y="218" width="460" height="172" fill="#CBD5E1" rx="4"/>
+
+            <!-- Línea de flotación -->
+            <line x1="12" y1="128" x2="448" y2="128" stroke="#1E293B" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="18" y="106" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#1E293B">LÍNEA DE VISIBILIDAD</text>
+            <text x="18" y="119" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#1E293B">INSTITUCIONAL</text>
+
+            <!-- Capa 1: lo visible -->
+            <g class="iceberg-layer" id="svg-layer-visible" onclick="selectIcebergLayer('visible')" tabindex="0" role="button" aria-label="Capa 1: lo visible">
+              <polygon points="230,22 288,128 172,128" fill="#9A3412" stroke="#1E293B" stroke-width="2"/>
+              <text x="230" y="88" text-anchor="middle" font-family="Source Serif 4, serif" font-size="20" font-weight="700" fill="#FFFFFF">1</text>
+              <text x="230" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#FFEDD5">VISIBLE</text>
+            </g>
+
+            <!-- Capa 2: microrracismos normalizados -->
+            <g class="iceberg-layer" id="svg-layer-micro" onclick="selectIcebergLayer('micro')" tabindex="0" role="button" aria-label="Capa 2: microrracismos normalizados">
+              <polygon points="172,128 288,128 340,218 120,218" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+              <text x="230" y="170" text-anchor="middle" font-family="Source Serif 4, serif" font-size="22" font-weight="700" fill="#1E293B">2</text>
+              <text x="230" y="190" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">MICRORRACISMOS Y FOLCLORIZACIÓN</text>
+            </g>
+
+            <!-- Capa 3: lo sumergido estructural -->
+            <g class="iceberg-layer" id="svg-layer-structural" onclick="selectIcebergLayer('structural')" tabindex="0" role="button" aria-label="Capa 3: currículo oculto y exclusión epistémica">
+              <polygon points="120,218 340,218 386,310 230,368 74,310" fill="#1E293B" stroke="#1E293B" stroke-width="2"/>
+              <text x="230" y="278" text-anchor="middle" font-family="Source Serif 4, serif" font-size="24" font-weight="700" fill="#F8FAFC">3</text>
+              <text x="230" y="298" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#FDE68A">CURRÍCULO OCULTO Y BRECHA</text>
+              <text x="230" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#E2E8F0">SILENCIAMIENTO EPISTÉMICO</text>
+            </g>
+          </svg>
+
+          <div class="iceberg-layer-btn-row">
+            <button type="button" class="layer-tab-btn is-active" id="btn-layer-visible" onclick="selectIcebergLayer('visible')">1 · Visible</button>
+            <button type="button" class="layer-tab-btn" id="btn-layer-micro" onclick="selectIcebergLayer('micro')">2 · Microrracismos</button>
+            <button type="button" class="layer-tab-btn" id="btn-layer-structural" onclick="selectIcebergLayer('structural')">3 · Estructural</button>
+          </div>
+        </div>
+
+        <div class="iceberg-detail-stack">
+          <div class="figure-card" id="iceberg-detail-panel">
+            <span class="kpi-label" id="iceberg-detail-kicker">Capa 1 · Superficie explícita</span>
+            <h4 class="kpi-value" id="iceberg-detail-title">Agresiones físicas, insultos y mofa explícita</h4>
+            <p id="iceberg-detail-desc">
+              Comprende los episodios directamente sancionables por los manuales de convivencia: agresiones físicas por motivos raciales, insultos fenotípicos directos, exclusión explícita de juegos y la mofa abierta frente a la gestualidad o modulación vocal de estudiantes provenientes del Pacífico colombiano.
+            </p>
+            <div class="dual-phase-card">
+              <strong style="font-size:0.875rem;display:block;margin-bottom:0.25rem;">Sustento empírico:</strong>
+              <p id="iceberg-detail-evidence" style="margin:0;font-size:0.875rem;color:var(--on-surface-variant);">
+                El informe del CEAF (2016) indaga por el uso de sobrenombres, apodos o calificativos para referirse a estudiantes afrodescendientes y describe la descalificación de estudiantes afrocolombianos mediante apodos ligados a su apariencia física.
+              </p>
+            </div>
+            <div class="badge-list" id="iceberg-detail-tags">
+              <span class="meta-chip">Agresión física o verbal directa</span>
+              <span class="meta-chip">Mofa al acento y gestualidad</span>
+              <span class="meta-chip">Segregación en patios</span>
+            </div>
+          </div>
+
+          <div class="figure-card is-tinted">
+            <span class="kpi-label">Lo que no ve el profesorado · CEAF (2016)</span>
+            <p class="kpi-value">Más de la mitad frente a 39,7 %</p>
+            <p class="kpi-note">En las instituciones oficiales de Cali, más de la mitad de los estudiantes de noveno identificó actos de discriminación contra compañeros afrodescendientes, frente al 39,7 % de los docentes (CEAF, 2016). Esa diferencia muestra cuánto del racismo escolar queda bajo la línea de flotación.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONA B · Laboratorio de Deconstrucción Discursiva -->
+    <div class="zone-block" id="zona-1b">
+      <div class="zone-heading-row">
+        <div>
+          <span class="zone-kicker">Zona B · Laboratorio discursivo (análisis escrito y visual)</span>
+          <h3 class="zone-title">Deconstrucción de microrracismos en el aula y el patio</h3>
+        </div>
+        <span class="dossier-meta">Seleccione una expresión normalizada</span>
+      </div>
+
+      <div class="phrase-selector-bar" role="group" aria-label="Expresiones cotidianas a deconstruir">
+        <button type="button" class="phrase-btn is-active" id="phrase-btn-0" onclick="selectPhrase(0)">
+          <span class="phrase-btn-code">Caso 01 · Estética corporal</span>
+          <span class="phrase-btn-title">“El pelo malo”</span>
+        </button>
+        <button type="button" class="phrase-btn" id="phrase-btn-1" onclick="selectPhrase(1)">
+          <span class="phrase-btn-code">Caso 02 · División racial del trabajo</span>
+          <span class="phrase-btn-title">“Trabajar como negro para vivir como blanco”</span>
+        </button>
+        <button type="button" class="phrase-btn" id="phrase-btn-2" onclick="selectPhrase(2)">
+          <span class="phrase-btn-code">Caso 03 · Invalidación emocional</span>
+          <span class="phrase-btn-title">“Es solo un chiste, no seas de cristal”</span>
+        </button>
+        <button type="button" class="phrase-btn" id="phrase-btn-3" onclick="selectPhrase(3)">
+          <span class="phrase-btn-code">Caso 04 · Prosodia territorial</span>
+          <span class="phrase-btn-title">Burla a la entonación y el acento del Pacífico</span>
+        </button>
+      </div>
+
+      <div class="quadrant-grid" id="phrase-quadrants">
+        <article class="quadrant-card">
+          <span class="quadrant-tag">01 · Frase o práctica cotidiana</span>
+          <p class="quadrant-quote" id="q-phrase-text">“Tienes que arreglarte ese pelo malo para la presentación”</p>
+          <p id="q-phrase-context" style="margin:0;color:var(--on-surface-variant);font-size:0.9375rem;">
+            Expresión frecuente en reglamentos estéticos escolares, filas de formación o comentarios informales entre pares y docentes respecto al cabello afro natural.
+          </p>
+        </article>
+
+        <article class="quadrant-card q-colonial">
+          <span class="quadrant-tag">02 · Carga ideológica colonial oculta</span>
+          <h4 style="margin:0.2rem 0 0.4rem;font-family:var(--font-headline);font-size:1.15rem;" id="q-colonial-title">Canon estético eurocéntrico y jerarquía corporal</h4>
+          <p id="q-colonial-text" style="margin:0;font-size:0.9375rem;">
+            Clasifica el fenotipo europeo (cabello lacio) como “bueno”, ordenado y profesional, mientras patologiza la textura afrodescendiente como “mala” o descuidada, reproduciendo matrices coloniales de clasificación racial (Taguieff, 2001; Wade, 2000).
+          </p>
+        </article>
+
+        <article class="quadrant-card q-impact">
+          <span class="quadrant-tag">03 · Impacto psicosocial en el estudiante</span>
+          <h4 style="margin:0.2rem 0 0.4rem;font-family:var(--font-headline);font-size:1.15rem;" id="q-impact-title">Vergüenza identitaria y asimilación forzada</h4>
+          <p id="q-impact-text" style="margin:0;font-size:0.9375rem;">
+            Puede generar rechazo hacia la propia corporalidad en niñas, niños y adolescentes, impulsar el ocultamiento o el alisado temprano del cabello y debilitar el autorreconocimiento étnico positivo. El informe del CEAF (2016) describe la descalificación de estudiantes afrocolombianos mediante apodos ligados a su apariencia física.
+          </p>
+        </article>
+
+        <article class="quadrant-card q-restorative">
+          <span class="quadrant-tag" style="color:var(--on-positive-container);">04 · Respuesta pedagógica restaurativa inmediata</span>
+          <h4 style="margin:0.2rem 0 0.4rem;font-family:var(--font-headline);font-size:1.15rem;color:var(--on-positive-container);" id="q-restorative-title">Desmontaje lingüístico y validación estética en el acto</h4>
+          <p id="q-restorative-text" style="margin:0;font-size:0.9375rem;color:var(--on-surface);">
+            Intervenir con serenidad frente al grupo: “En esta aula no calificamos las texturas del cabello como buenas o malas; el cabello afro es parte de la diversidad e historia ancestral. Revisemos cómo el lenguaje transmite prejuicios sin que lo notemos”.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ZONA C · Vitrina Semiótica Comparativa de Textos Escolares -->
+    <div class="zone-block" id="zona-1c">
+      <div class="zone-heading-row">
+        <div>
+          <span class="zone-kicker">Zona C · Análisis crítico de manuales escolares</span>
+          <h3 class="zone-title">Vitrina semiótica comparativa de textos escolares</h3>
+        </div>
+        <span class="dossier-meta">Iconografía hegemónica frente a contranarrativa curricular</span>
+      </div>
+
+      <div class="semiotic-controls">
+        <button type="button" class="pill-btn is-active" id="semi-btn-0" onclick="selectSemiotic(0)">1. Esclavización frente a agencia histórica</button>
+        <button type="button" class="pill-btn" id="semi-btn-1" onclick="selectSemiotic(1)">2. Folclorización frente a producción epistémica</button>
+        <button type="button" class="pill-btn" id="semi-btn-2" onclick="selectSemiotic(2)">3. Subalternidad frente a liderazgo cívico</button>
+      </div>
+
+      <div class="semiotic-comparison">
+        <article class="semiotic-pane is-hegemonic">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="dossier-pill is-terracotta">Manual hegemónico tradicional</span>
+            <span class="dossier-meta" id="semi-hege-ref">Castillo Guzmán (2011) · Negrão (1988)</span>
+          </div>
+          <div class="semiotic-visual-box" id="semi-hege-svg"></div>
+          <h4 style="margin:0;font-family:var(--font-headline);font-size:1.25rem;" id="semi-hege-title"></h4>
+          <p style="margin:0;font-size:0.9375rem;" id="semi-hege-desc"></p>
+          <div class="dual-phase-card" style="margin-top:0;">
+            <strong style="font-size:0.8125rem;text-transform:uppercase;font-family:var(--font-label);color:var(--secondary);">Lectura semiótica (Díaz Martínez, 2009):</strong>
+            <p style="margin:0.25rem 0 0;font-size:0.875rem;color:var(--on-surface-variant);" id="semi-hege-code"></p>
+          </div>
+        </article>
+
+        <article class="semiotic-pane is-counter">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="dossier-pill is-emerald">Contranarrativa de dignidad</span>
+            <span class="dossier-meta" id="semi-counter-ref">Mena García (2019) · Acaso (2013)</span>
+          </div>
+          <div class="semiotic-visual-box" id="semi-counter-svg"></div>
+          <h4 style="margin:0;font-family:var(--font-headline);font-size:1.25rem;" id="semi-counter-title"></h4>
+          <p style="margin:0;font-size:0.9375rem;" id="semi-counter-desc"></p>
+          <div class="dual-phase-card" style="margin-top:0;background:var(--positive-container);border-color:var(--emerald);">
+            <strong style="font-size:0.8125rem;text-transform:uppercase;font-family:var(--font-label);color:var(--on-positive-container);">Criterio de diseño didáctico (Bravo Ramos, 2004):</strong>
+            <p style="margin:0.25rem 0 0;font-size:0.875rem;color:var(--on-surface);" id="semi-counter-code"></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 2 · INFOGRAFÍA 2: RUTA DE ACCIÓN Y PROTOCOLOS
+       ========================================================= -->
+  <section id="infografia-2" class="portal-section" aria-labelledby="title-infografia-2">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">Infografía 2</span>
+        <span class="dossier-meta">Ruta de acción y justicia curricular</span>
+      </div>
+      <span class="dossier-meta">Cinco zonas para el aula, la orientación y la gestión directiva</span>
+    </div>
+
+    <div class="section-header">
+      <h2 id="title-infografia-2" class="section-title">Estrategias de intervención pedagógica, transversalización curricular y protocolos convivenciales</h2>
+      <p class="section-lead">
+        Herramientas prácticas para activar rutas de atención temprana, transversalizar la Cátedra de Estudios Afrocolombianos (CEA), autoevaluar el clima del aula y conducir procesos de justicia restaurativa escolar.
+      </p>
+    </div>
+
+    <!-- ZONA A · Semáforo de Convivencia -->
+    <div class="zone-block" id="zona-2a">
+      <div class="zone-heading-row">
+        <div>
+          <span class="zone-kicker">Zona A · Gestión convivencial</span>
+          <h3 class="zone-title">Semáforo de convivencia y protocolo de alerta temprana</h3>
+        </div>
+        <span class="dossier-meta">Seleccione el nivel de situación escolar</span>
+      </div>
+
+      <div class="stoplight-shell">
+        <div class="stoplight-selector" role="group" aria-label="Niveles del semáforo de convivencia">
+          <button type="button" class="signal-btn is-active" id="sig-btn-red" onclick="selectSignal('red')">
+            <span class="signal-dot is-red" aria-hidden="true"></span>
+            <div>
+              <strong style="display:block;">Nivel rojo · Alerta crítica</strong>
+              <span class="signal-sub">Agresión, insulto racial explícito, acoso repetido o ciberacoso</span>
+            </div>
+          </button>
+          <button type="button" class="signal-btn" id="sig-btn-yellow" onclick="selectSignal('yellow')">
+            <span class="signal-dot is-yellow" aria-hidden="true"></span>
+            <div>
+              <strong style="display:block;">Nivel amarillo · Alerta preventiva</strong>
+              <span class="signal-sub">Chistes racistas, apodos y exclusión solapada ocasionales</span>
+            </div>
+          </button>
+          <button type="button" class="signal-btn" id="sig-btn-green" onclick="selectSignal('green')">
+            <span class="signal-dot is-green" aria-hidden="true"></span>
+            <div>
+              <strong style="display:block;">Nivel verde · Clima afirmativo</strong>
+              <span class="signal-sub">Aula intercultural, reconocimiento étnico y Cátedra viva</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="figure-card" id="stoplight-detail">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="dossier-pill is-terracotta" id="sig-badge">Situaciones tipo II y III · Ley 1620 y Decreto 1965 de 2013</span>
+            <span class="dossier-meta" id="sig-time">Respuesta: inmediata</span>
+          </div>
+          <h4 style="margin:0.75rem 0 0.35rem;font-family:var(--font-headline);font-size:1.4rem;" id="sig-title">Nivel rojo: agresión, insulto explícito o acoso racial</h4>
+          <p style="margin:0;color:var(--on-surface-variant);font-size:0.9375rem;" id="sig-summary">
+            Requiere detener la agresión, proteger a la víctima sin confrontación forzada, documentar con rigor y remitir a Orientación Escolar y al Comité Escolar de Convivencia, según la ruta de atención integral (Congreso de la República de Colombia, 2013).
+          </p>
+          <div class="protocol-steps" id="sig-steps"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONA B · Matriz Interactiva de Transversalización Curricular de la CEA -->
+    <div class="zone-block" id="zona-2b">
+      <div class="zone-heading-row">
+        <div>
+          <span class="zone-kicker">Zona B · Justicia epistémica (Decreto 1122 de 1998)</span>
+          <h3 class="zone-title">Matriz interactiva de transversalización curricular de la Cátedra</h3>
+        </div>
+        <span class="dossier-meta">Filtre por área del saber escolar</span>
+      </div>
+      <p class="section-lead" style="margin:0 0 var(--space-md);">La Cátedra es obligatoria en Ciencias Sociales; el Decreto 1122 de 1998 permite integrarla a las demás áreas mediante proyectos pedagógicos (Ministerio de Educación Nacional de Colombia, 1998). Esta matriz propone cómo hacerlo.</p>
+
+      <div class="semiotic-controls" role="group" aria-label="Áreas fundamentales del saber escolar">
+        <button type="button" class="pill-btn is-active" id="cea-tab-0" onclick="selectCeaArea(0)">1. Lengua Castellana</button>
+        <button type="button" class="pill-btn" id="cea-tab-1" onclick="selectCeaArea(1)">2. Ciencias Sociales</button>
+        <button type="button" class="pill-btn" id="cea-tab-2" onclick="selectCeaArea(2)">3. Ciencias Naturales</button>
+        <button type="button" class="pill-btn" id="cea-tab-3" onclick="selectCeaArea(3)">4. Artística y Física</button>
+        <button type="button" class="pill-btn" id="cea-tab-4" onclick="selectCeaArea(4)">5. Matemáticas y Ética</button>
+      </div>
+
+      <div class="cea-panel" id="cea-panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem;">
+          <h4 style="margin:0;font-family:var(--font-headline);font-size:1.4rem;" id="cea-area-title"></h4>
+          <span class="dossier-pill" id="cea-area-grade">Básica secundaria y media</span>
+        </div>
+        <p style="margin:0.5rem 0 0;color:var(--on-surface-variant);" id="cea-area-purpose"></p>
+
+        <div class="cea-grid">
+          <div class="cea-subcard">
+            <span class="kpi-label">Autores y referentes clave</span>
+            <p style="margin:0;font-size:0.9375rem;" id="cea-area-authors"></p>
+          </div>
+          <div class="cea-subcard">
+            <span class="kpi-label">Estrategia didáctica mediada por TIC</span>
+            <p style="margin:0;font-size:0.9375rem;" id="cea-area-didactic"></p>
+          </div>
+          <div class="cea-subcard">
+            <span class="kpi-label">Evidencia de aprendizaje y evaluación</span>
+            <p style="margin:0;font-size:0.9375rem;" id="cea-area-eval"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONA C · Autodiagnóstico del Clima Antirracista del Aula -->
+    <div class="zone-block" id="zona-2c">
+      <div class="zone-heading-row">
+        <div>
+          <span class="zone-kicker">Zona C · Autodiagnóstico en tiempo real</span>
+          <h3 class="zone-title">Autodiagnóstico del clima antirracista del aula (8 indicadores observables)</h3>
+        </div>
+        <button type="button" class="btn-secondary" id="reset-diag-btn" onclick="handleResetDiagnostic(this)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reiniciar autodiagnóstico</span>
+        </button>
+      </div>
+
+      <div class="diagnostic-layout">
+        <div class="indicator-list" id="indicator-list"></div>
+
+        <aside class="score-sidebar" aria-live="polite">
+          <span class="kpi-label">Índice dinámico de clima escolar</span>
+          <div style="display:flex;align-items:baseline;gap:0.5rem;margin-top:0.25rem;">
+            <span class="score-big" id="diag-score-num">0</span>
+            <span style="font-family:var(--font-label);color:var(--on-surface-variant);">/ 16 pts</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="diag-progress-fill" style="width:0%;"></div>
+          </div>
+          <span class="dossier-pill" id="diag-level-badge">Pendiente de completar</span>
+          <h4 style="margin:0.85rem 0 0.35rem;font-family:var(--font-headline);font-size:1.25rem;" id="diag-level-title">
+            Complete los 8 indicadores observables
+          </h4>
+          <p style="margin:0;font-size:0.9375rem;color:var(--on-surface-variant);" id="diag-level-feedback">
+            Evalúe cada práctica en su institución o aula (0 = Ausente, 1 = En proceso, 2 = Consolidado). Al responder los 8 indicadores verá su clasificación en tres niveles: crítico, en transición o afirmativo.
+          </p>
+          <div style="margin-top:var(--space-md);padding-top:var(--space-md);border-top:1px solid var(--outline-variant);display:flex;flex-wrap:wrap;gap:var(--space-sm);">
+            <button type="button" class="btn-primary" onclick="exportDiagnosticReport()">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              <span>Exportar reporte CSV</span>
+            </button>
+          </div>
+          <p class="inline-feedback" id="diag-export-msg"></p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ZONA D · Protocolo de Mediación y Justicia Restaurativa Escolar -->
+    <div class="zone-block" id="zona-2d">
+      <div class="zone-heading-row">
+        <div>
+          <span class="zone-kicker">Zona D · Reparación pedagógica no punitiva</span>
+          <h3 class="zone-title">Protocolo de mediación y justicia restaurativa escolar (5 fases)</h3>
+        </div>
+        <div style="display:flex;gap:var(--space-xs);">
+          <button type="button" class="btn-secondary" onclick="stepRestorative(-1)">Fase anterior</button>
+          <button type="button" class="btn-primary" onclick="stepRestorative(1)">Siguiente fase</button>
+        </div>
+      </div>
+
+      <div class="flow-stepper" id="flow-stepper">
+        <button type="button" class="flow-node is-active" id="flow-node-0" onclick="selectRestorative(0)">
+          <span class="flow-node-num">FASE 01</span>
+          <strong style="font-size:0.9375rem;">Contención emocional</strong>
+        </button>
+        <button type="button" class="flow-node" id="flow-node-1" onclick="selectRestorative(1)">
+          <span class="flow-node-num">FASE 02</span>
+          <strong style="font-size:0.9375rem;">Reconocimiento del daño</strong>
+        </button>
+        <button type="button" class="flow-node" id="flow-node-2" onclick="selectRestorative(2)">
+          <span class="flow-node-num">FASE 03</span>
+          <strong style="font-size:0.9375rem;">Círculo de la palabra</strong>
+        </button>
+        <button type="button" class="flow-node" id="flow-node-3" onclick="selectRestorative(3)">
+          <span class="flow-node-num">FASE 04</span>
+          <strong style="font-size:0.9375rem;">Compromiso reparador</strong>
+        </button>
+        <button type="button" class="flow-node" id="flow-node-4" onclick="selectRestorative(4)">
+          <span class="flow-node-num">FASE 05</span>
+          <strong style="font-size:0.9375rem;">Seguimiento institucional</strong>
+        </button>
+      </div>
+
+      <div class="flow-detail-card" id="flow-detail-card">
+        <div>
+          <span class="kpi-label" id="rest-kicker">Fase 01 · Protección inmediata</span>
+          <h4 style="margin:0.2rem 0 0.5rem;font-family:var(--font-headline);font-size:1.4rem;" id="rest-title"></h4>
+          <p style="margin:0;font-size:0.9375rem;" id="rest-desc"></p>
+        </div>
+        <div class="dual-phase-card" style="margin-top:0;">
+          <span class="kpi-label">Guion orientador y responsables</span>
+          <p style="margin:0.25rem 0 0.5rem;font-size:0.875rem;" id="rest-script"></p>
+          <span class="meta-chip" id="rest-actors"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONA E · Decálogo del Educador Antirracista -->
+    <div class="zone-block" id="zona-2e">
+      <div class="zone-heading-row">
+        <div>
+          <span class="zone-kicker">Zona E · Deontología docente</span>
+          <h3 class="zone-title">Decálogo del educador antirracista</h3>
+        </div>
+        <span class="dossier-pill is-emerald" id="decalogue-counter">0 / 10 principios adoptados</span>
+      </div>
+
+      <div class="decalogue-grid" id="decalogue-grid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 3 · ENCUESTA DIAGNÓSTICA (GOOGLE FORMS)
+       ========================================================= -->
+  <section id="encuesta-diagnostica" class="portal-section" aria-labelledby="title-encuesta">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">Instrumento de evaluación</span>
+        <span class="dossier-meta">Formulario de Google Forms · Aplicación de entrada y salida</span>
+      </div>
+      <span class="dossier-meta">Se responde dos veces con el mismo correo</span>
+    </div>
+
+    <div class="section-header">
+      <h2 id="title-encuesta" class="section-title">Prueba de entrada y salida</h2>
+      <p class="section-lead">
+        El portal se articula con un formulario de Google Forms que el mismo grupo responde al inicio y al cierre (diseño de pretest y postest sin grupo de control). La comparación muestra cómo cambia la manera de reconocer el racismo escolar.
+      </p>
+    </div>
+
+    <div class="survey-grid">
+      <div class="methodology-box">
+        <span class="kpi-label">Cómo se aplica</span>
+        <h3 style="margin:0.25rem 0 0.5rem;font-family:var(--font-headline);font-size:1.45rem;">Del punto de partida al avance del grupo</h3>
+
+        <div class="dual-phase-card">
+          <span class="dossier-pill">Momento 1 · Entrada</span>
+          <h4 style="margin:0.5rem 0 0.25rem;font-size:1rem;">Línea de base</h4>
+          <p style="margin:0;font-size:0.875rem;color:var(--on-surface-variant);">
+            Se responde antes de explorar las infografías. El formulario “Voces Visibles: Reconocimiento y Autodiagnóstico sobre Racismo Escolar” pide clasificar escenas escolares en cinco categorías (racismo explícito, microagresión, racismo simbólico-curricular, racismo institucional y práctica neutra) e incluye un autodiagnóstico.
+          </p>
+        </div>
+
+        <div class="dual-phase-card" style="background:var(--positive-container);border-color:var(--emerald);">
+          <span class="dossier-pill is-emerald">Momento 2 · Salida</span>
+          <h4 style="margin:0.5rem 0 0.25rem;font-size:1rem;color:var(--on-positive-container);">Avance y autoevaluación</h4>
+          <p style="margin:0;font-size:0.875rem;color:var(--on-surface);">
+            Al terminar la ruta formativa se responde el mismo formulario con el mismo correo. La comparación muestra el avance del grupo, y cada docente puede revisar la retroalimentación de cada caso. Según su propia descripción, el formulario es formativo y no punitivo, sin carácter calificativo ni sancionatorio.
+          </p>
+        </div>
+
+        <div class="form-url-box">
+          <div>
+            <span class="kpi-label" style="margin-bottom:0.15rem;">Enlace del formulario (Google Forms)</span>
+            <a class="mono-url" id="official-form-url" href="https://forms.gle/iYVzPYqBc5B7PB1C6" target="_blank" rel="noopener">forms.gle/iYVzPYqBc5B7PB1C6</a>
+          </div>
+          <div class="form-actions">
+            <a class="btn-primary" href="https://forms.gle/iYVzPYqBc5B7PB1C6" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Abrir el formulario</span></a>
+            <button type="button" class="btn-secondary" onclick="copyFormLink()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copiar enlace</span></button>
+          </div>
+        </div>
+        <p class="inline-feedback" id="copy-form-feedback"></p>
+      </div>
+
+      <!-- Visualización embebida interactiva del instrumento oficial -->
+      <div class="figure-card" style="border-top:3px solid var(--primary);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:var(--space-md);">
+          <div>
+            <span class="kpi-label">Reflexión rápida · No reemplaza el formulario</span>
+            <h3 style="margin:0;font-family:var(--font-headline);font-size:1.3rem;">Antes y después: tres preguntas para pensar</h3>
+          </div>
+          <div style="display:flex;gap:var(--space-xs);">
+            <button type="button" class="pill-btn is-active" id="mode-pre-btn" onclick="switchSurveyMode('pre')">Antes</button>
+            <button type="button" class="pill-btn" id="mode-post-btn" onclick="switchSurveyMode('post')">Después</button>
+          </div>
+        </div>
+
+        <p style="font-size:0.875rem;color:var(--on-surface-variant);margin-top:0;" id="survey-mode-desc">
+          Antes de la ruta: responda para usted estas tres preguntas sobre su punto de partida. Las respuestas no se envían ni se guardan.
+        </p>
+
+        <form id="embedded-survey-form" onsubmit="submitSurveyPreview(event)">
+          <div style="display:grid;gap:var(--space-md);" id="survey-questions-container"></div>
+          <div style="margin-top:var(--space-lg);display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-md);">
+            <button type="submit" class="btn-primary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span id="survey-submit-label">Ver mi resumen</span>
+            </button>
+            <span style="font-family:var(--font-label);font-size:0.75rem;color:var(--on-surface-variant);">
+              La participación oficial se registra en el formulario de Google Forms.
+            </span>
+          </div>
+          <p class="inline-feedback" id="survey-submit-msg"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 4 · MARCO TEÓRICO Y REFERENCIAS ACADÉMICAS
+       ========================================================= -->
+  <section id="marco-referencias" class="portal-section" aria-labelledby="title-referencias">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">Marco teórico y referencias</span>
+        <span class="dossier-meta">Normas APA, 7.ª edición</span>
+      </div>
+      <span class="dossier-meta">Sociología · Educación intercultural · Diseño didáctico multimedia · Normativa</span>
+    </div>
+
+    <div class="section-header">
+      <h2 id="title-referencias" class="section-title">Fundamentación teórica y referencias</h2>
+      <p class="section-lead">
+        Articulación interdisciplinaria entre la sociología histórica del racismo, los estudios empíricos sobre educación y afrocolombianidad, y la teoría cognitiva del aprendizaje multimedia para el diseño de materiales innovadores.
+      </p>
+    </div>
+
+    <div class="framework-columns">
+      <article class="figure-card">
+        <span class="kpi-label">Eje 01 · Sociología y teoría del racismo</span>
+        <h3 style="margin:0.2rem 0 0.45rem;font-family:var(--font-headline);font-size:1.2rem;">Construcción sociohistórica de la raza</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">
+          Tocqueville (2002) y Weber (2002) sitúan la raza y la pertenencia étnica como fenómenos sociales y políticos. Taguieff (2001) y Wade (2000) analizan cómo la categoría “raza” organiza exclusiones y jerarquías; la Organización de las Naciones Unidas [ONU] (1965) define la discriminación racial, y Sue et al. (2007) describen las microagresiones cotidianas.
+        </p>
+      </article>
+      <article class="figure-card">
+        <span class="kpi-label">Eje 02 · Racismo escolar y Cátedra</span>
+        <h3 style="margin:0.2rem 0 0.45rem;font-family:var(--font-headline);font-size:1.2rem;">Evidencia empírica y justicia curricular</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">
+          El informe del CEAF (2016) documenta percepciones sobre la diversidad y la discriminación en instituciones oficiales de Cali; la Alcaldía de Santiago de Cali (2024) y Viáfara López (2017) muestran la relación entre color de piel, territorio y desigualdad. Castillo Guzmán (2011), Mena García (2019), Negrão (1988), Velasco Cruz (2016) y De Zubiría Samper (2006) fundamentan la urgencia de descolonizar el currículo, en el marco de la Ley 70 de 1993 (Congreso de la República de Colombia, 1993), el Decreto 1122 de 1998 (Ministerio de Educación Nacional de Colombia, 1998), la Ley 1620 de 2013 (Congreso de la República de Colombia, 2013) y el Decreto 1965 de 2013 (Ministerio de Educación Nacional de Colombia, 2013).
+        </p>
+      </article>
+      <article class="figure-card">
+        <span class="kpi-label">Eje 03 · Diseño didáctico e innovación</span>
+        <h3 style="margin:0.2rem 0 0.45rem;font-family:var(--font-headline);font-size:1.2rem;">Cognición multimedia y pedagogía visual</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">
+          Mayer (2009) y Sweller (2011) orientan la reducción de la carga cognitiva mediante la contigüidad espacial y la segmentación. Acaso (2013), Bautista Vallejo y Aguaded Gómez (2002), Area Moreira et al. (2008), Bravo Ramos (2004), Cabero Almenara (2007), Díaz Martínez (2009), Santoveña-Casal (2019), Schwamberger et al. (2022) y Valderrama-Hernández (2012) sustentan la mediación crítica con TIC.
+        </p>
+      </article>
+    </div>
+
+    <div class="bib-controls">
+      <div class="semiotic-controls" style="margin-bottom:0;">
+        <button type="button" class="pill-btn is-active" id="bib-filter-all" onclick="filterBibliography('all')">Todos</button>
+        <button type="button" class="pill-btn" id="bib-filter-socio" onclick="filterBibliography('socio')">Sociología y racismo</button>
+        <button type="button" class="pill-btn" id="bib-filter-edu" onclick="filterBibliography('edu')">Educación y contexto afro</button>
+        <button type="button" class="pill-btn" id="bib-filter-tic" onclick="filterBibliography('tic')">Diseño didáctico y TIC</button>
+        <button type="button" class="pill-btn" id="bib-filter-norma" onclick="filterBibliography('norma')">Normativa</button>
+      </div>
+      <div class="input-group">
+        <label for="bib-search" class="input-label">Buscar por autor, año o concepto</label>
+        <input type="search" id="bib-search" class="text-input" placeholder="Ej.: Castillo, Mayer, CEAF, 2016" oninput="searchBibliography(this.value)">
+      </div>
+    </div>
+
+    <div class="bib-list" id="bib-list" aria-live="polite"></div>
+  </section>
+</main>
+
+<api-shim></api-shim>
+<script>
+// ============================================================
+// DATOS DEL PORTAL (Template literals seguros para comillas)
+// ============================================================
+const ICEBERG_DATA = {
+  visible: {
+    kicker: `Capa 1 · Superficie explícita`,
+    title: `Agresiones físicas, insultos y mofa explícita`,
+    desc: `Comprende los episodios directamente sancionables por los manuales de convivencia: agresiones físicas por motivos raciales, insultos fenotípicos directos, exclusión explícita de juegos y la mofa abierta frente a la gestualidad o modulación vocal de estudiantes provenientes del Pacífico colombiano.`,
+    evidence: `El informe del CEAF (2016) indaga por el uso de sobrenombres, apodos o calificativos para referirse a estudiantes afrodescendientes y describe la descalificación de estudiantes afrocolombianos mediante apodos ligados a su apariencia física.`,
+    tags: [`Agresión física o verbal directa`, `Mofa al acento y gestualidad`, `Segregación en patios`]
+  },
+  micro: {
+    kicker: `Capa 2 · Zona de transición normalizada`,
+    title: `Microrracismos cotidianos, humor y folclorización`,
+    desc: `Agrupa prácticas culturalmente toleradas en el aula: chistes racistas disfrazados de camaradería, apodos sobre la textura del cabello o tono de piel, y la reducción sistemática de los estudiantes afrocolombianos al deporte, el baile o el folclor en actos cívicos.`,
+    evidence: `Mena García (2019) encontró que, en instituciones educativas de Bogotá, la Cátedra no tiene lugar en el proyecto educativo institucional, y el informe del CEAF (2016) registra resistencia y apatía de algunos docentes y directivos cuando se les pregunta por la afrocolombianidad.`,
+    tags: [`Chistes naturalizados`, `Folclorización reduccionista`, `Apodos estéticos`, `Apatía institucional`]
+  },
+  structural: {
+    kicker: `Capa 3 · Profundidad estructural y epistémica`,
+    title: `Currículo oculto, bajas expectativas y brecha socioespacial`,
+    desc: `Constituye el núcleo menos visible pero más determinante: expectativas académicas disminuidas por parte de docentes, silenciamiento de aportes científicos e históricos afrodescendientes en libros de texto y omisión de la Cátedra de Estudios Afrocolombianos (CEA).`,
+    evidence: `En Cali, el 70 % de la población afrodescendiente vive en las comunas 13, 14, 15, 16 y 21 (Alcaldía de Santiago de Cali, 2024), y en Colombia las personas de piel más oscura tienen menos oportunidades de ascenso social (Viáfara López, 2017). Castillo Guzmán (2011) documenta el racismo en los textos escolares colombianos y Velasco Cruz (2016) lo analiza en la educación mexicana.`,
+    tags: [`Bajas expectativas docentes`, `Silenciamiento en textos escolares`, `Incumplimiento formal de la Cátedra`, `Brecha socioespacial`]
+  }
+};
+
+const PHRASE_CASES = [
+  {
+    phrase: `“Tienes que arreglarte ese pelo malo para la presentación”`,
+    context: `Expresión frecuente en reglamentos estéticos escolares, filas de formación o comentarios informales entre pares y docentes respecto al cabello afro natural.`,
+    colonialTitle: `Canon estético eurocéntrico y jerarquía corporal`,
+    colonialText: `Clasifica el fenotipo europeo (cabello lacio) como “bueno”, ordenado y profesional, mientras patologiza la textura afrodescendiente como “mala” o descuidada, reproduciendo matrices coloniales de clasificación racial (Taguieff, 2001; Wade, 2000).`,
+    impactTitle: `Vergüenza identitaria y asimilación forzada`,
+    impactText: `Puede generar rechazo hacia la propia corporalidad en niñas, niños y adolescentes, impulsar el ocultamiento o el alisado temprano del cabello y debilitar el autorreconocimiento étnico positivo. El informe del CEAF (2016) describe la descalificación de estudiantes afrocolombianos mediante apodos ligados a su apariencia física.`,
+    restorativeTitle: `Desmontaje lingüístico y validación estética en el acto`,
+    restorativeText: `Intervenir con serenidad frente al grupo: “En esta aula no calificamos las texturas del cabello como buenas o malas; el cabello afro es parte de la diversidad e historia ancestral. Revisemos cómo el lenguaje transmite prejuicios sin que lo notemos”.`
+  },
+  {
+    phrase: `“Hay que trabajar como negro para vivir como blanco”`,
+    context: `Dicho popular repetido con naturalidad en conversaciones docentes, familiares o escolares para asociar el esfuerzo físico agotador con un grupo racial y el privilegio con otro.`,
+    colonialTitle: `Naturalización de la división racial del trabajo`,
+    colonialText: `Heredera directa del sistema esclavista colonial que vinculó los cuerpos negros exclusivamente al trabajo forzado subalterno y los cuerpos blancos al ocio, la propiedad y el poder político (Negrão, 1988; Tocqueville, 2002).`,
+    impactTitle: `Subalternización de expectativas vitales`,
+    impactText: `Envía al estudiantado afrodescendiente el mensaje implícito de que su lugar natural es la subordinación laboral y no el liderazgo intelectual o profesional, reforzando las desigualdades de ascenso social ligadas al color de piel (Viáfara López, 2017).`,
+    restorativeTitle: `Reencuadre histórico y resignificación del trabajo digno`,
+    restorativeText: `Pausar la expresión en clase y preguntar: “¿Qué historia colonial se esconde detrás de ese refrán? Todo trabajo honesto dignifica sin distinción racial, y el bienestar no pertenece a ningún color de piel”.`
+  },
+  {
+    phrase: `“Es solo un chiste, no seas de cristal”`,
+    context: `Respuesta defensiva habitual cuando un estudiante expresa incomodidad tras recibir un apodo racial, una caricatura o una burla reiterada en el patio o en clase.`,
+    colonialTitle: `Negación del racismo e invalidación institucional`,
+    colonialText: `Deslegitima la denuncia convirtiendo el racismo en un asunto de “exceso de sensibilidad” de la víctima, manteniendo intacta la impunidad simbólica del grupo dominante. Es una microinvalidación: niega lo que la persona vive (Sue et al., 2007).`,
+    impactTitle: `Silenciamiento, indefensión aprendida y aislamiento`,
+    impactText: `El estudiante aprende que acudir a la autoridad escolar no produce protección sino doble invalidación, incrementando la deserción afectiva, la ansiedad escolar y la pérdida de confianza en el entorno educativo.`,
+    restorativeTitle: `Validación inmediata del límite convivencial`,
+    restorativeText: `Establecer un criterio ético claro: “Si un comentario hiere la dignidad o se basa en el origen étnico o color de piel, deja de ser un chiste. Aquí cuidamos la palabra porque el respeto está por encima de cualquier burla”.`
+  },
+  {
+    phrase: `Imitación burlona de la entonación y acento del Pacífico colombiano`,
+    context: `Mofa colectiva o individual frente a la prosodia, cadencia vocal y expresiones regionales de estudiantes afrodescendientes procedentes de la costa pacífica.`,
+    colonialTitle: `Jerarquización lingüística y glotofobia racializada`,
+    colonialText: `Asocia las variantes dialectales del Pacífico con atraso o comicidad frente a un estándar urbano andino asumido como neutro y culto, invisibilizando la riqueza lingüística afrocolombiana.`,
+    impactTitle: `Inhibición de la participación oral en clase`,
+    impactText: `Puede inhibir la participación oral: temor a exponer o a leer en voz alta y ocultamiento de la identidad territorial para evitar la burla de los pares.`,
+    restorativeTitle: `Valoración sociolingüística y escucha respetuosa`,
+    restorativeText: `Detener la imitación de inmediato y situarla en perspectiva lingüística: “Colombia es un país pluriétnico con múltiples acentos y memorias orales valiosas. En esta clase escuchamos las ideas con respeto, nunca caricaturizamos la voz de un compañero”.`
+  }
+];
+
+const SEMIOTIC_CASES = [
+  {
+    hegeTitle: `Cuerpo pasivo y esclavitud como “necesidad económica”`,
+    hegeDesc: `Los manuales tradicionales presentan a la población africana exclusivamente en condición de esclavización o como figuras anónimas del pasado colonial sin voz ni resistencia propia.`,
+    hegeCode: `Plano visual de sumisión, ausencia de nombres propios y narración eurocéntrica que naturaliza la explotación como etapa superada sin legado estructural.`,
+    hegeSvg: `<svg viewBox="0 0 260 120" width="240" height="110" aria-hidden="true">
+      <rect x="10" y="10" width="240" height="100" rx="6" fill="#FFFFFF" stroke="#D6D3CB"/>
+      <rect x="24" y="24" width="76" height="72" rx="4" fill="#E5E1D8"/>
+      <circle cx="62" cy="48" r="11" fill="#9A3412" opacity="0.5"/>
+      <path d="M44 86 C44 68, 80 68, 80 86" fill="#9A3412" opacity="0.5"/>
+      <line x1="114" y1="34" x2="230" y2="34" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+      <line x1="114" y1="50" x2="210" y2="50" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="114" y1="64" x2="195" y2="64" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <text x="114" y="88" font-family="Geist Mono, monospace" font-size="9" fill="#9A3412">PASIVIDAD HISTÓRICA</text>
+    </svg>`,
+    counterTitle: `Agencia cimarrona y sujetos constructores de libertad`,
+    counterDesc: `La contranarrativa de la Cátedra sitúa a los palenques, a Benkos Biohó y a las comunidades afrocolombianas como gestores políticos de autonomía, derecho y memoria viva en el presente.`,
+    counterCode: `Composición simétrica de dignidad, primer plano de liderazgo histórico y continuidad temporal entre resistencia ancestral y ciudadanía actual.`,
+    counterSvg: `<svg viewBox="0 0 260 120" width="240" height="110" aria-hidden="true">
+      <rect x="10" y="10" width="240" height="100" rx="6" fill="#FFFFFF" stroke="#059669"/>
+      <rect x="24" y="24" width="76" height="72" rx="4" fill="#ECFDF5"/>
+      <circle cx="62" cy="46" r="12" fill="#059669"/>
+      <path d="M42 86 C42 66, 82 66, 82 86" fill="#1E293B"/>
+      <polygon points="62,27 65,33 71,33 66,37 68,43 62,39 56,43 58,37 53,33 59,33" fill="#D97706"/>
+      <line x1="114" y1="34" x2="230" y2="34" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
+      <line x1="114" y1="50" x2="220" y2="50" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+      <line x1="114" y1="64" x2="205" y2="64" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+      <text x="114" y="88" font-family="Geist Mono, monospace" font-size="9" fill="#047857">AGENCIA Y LIBERTAD</text>
+    </svg>`
+  },
+  {
+    hegeTitle: `Reduccionismo folclórico, festivo y deportivo`,
+    hegeDesc: `Los textos escolares restringen la presencia afrocolombiana a láminas de comparsas, carnavales o triunfos atléticos, omitiendo su aporte intelectual, científico y literario (Castillo Guzmán, 2011).`,
+    hegeCode: `Encuadre exotizante que refuerza el estereotipo mente-blanca / cuerpo-negro, negando autoridad epistémica a las culturas afrodescendientes.`,
+    hegeSvg: `<svg viewBox="0 0 260 120" width="240" height="110" aria-hidden="true">
+      <rect x="10" y="10" width="240" height="100" rx="6" fill="#FFFFFF" stroke="#D6D3CB"/>
+      <rect x="24" y="24" width="76" height="72" rx="4" fill="#FEF3C7"/>
+      <circle cx="62" cy="60" r="20" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="4 3"/>
+      <circle cx="62" cy="60" r="8" fill="#9A3412"/>
+      <line x1="114" y1="34" x2="224" y2="34" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+      <line x1="114" y1="50" x2="200" y2="50" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <text x="114" y="88" font-family="Geist Mono, monospace" font-size="9" fill="#9A3412">EXOTISMO REDUCCIONISTA</text>
+    </svg>`,
+    counterTitle: `Literatura, ciencia, etnobotánica y pensamiento propio`,
+    counterDesc: `Visibiliza a Manuel Zapata Olivella, Candelario Obeso, Mary Grueso Romero, científicos y sabedores territoriales como productores universales de conocimiento y arte complejo.`,
+    counterCode: `Iconografía académica de autoría intelectual, libros, laboratorios vivos del territorio y diálogo horizontal de saberes (Acaso, 2013).`,
+    counterSvg: `<svg viewBox="0 0 260 120" width="240" height="110" aria-hidden="true">
+      <rect x="10" y="10" width="240" height="100" rx="6" fill="#FFFFFF" stroke="#059669"/>
+      <rect x="24" y="24" width="76" height="72" rx="4" fill="#ECFDF5"/>
+      <rect x="38" y="38" width="48" height="38" rx="3" fill="#1E293B"/>
+      <line x1="62" y1="38" x2="62" y2="76" stroke="#ECFDF5" stroke-width="2"/>
+      <line x1="44" y1="48" x2="56" y2="48" stroke="#D97706" stroke-width="2"/>
+      <line x1="68" y1="48" x2="80" y2="48" stroke="#D97706" stroke-width="2"/>
+      <line x1="114" y1="34" x2="230" y2="34" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
+      <line x1="114" y1="50" x2="215" y2="50" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+      <text x="114" y="88" font-family="Geist Mono, monospace" font-size="9" fill="#047857">AUTORÍA EPISTÉMICA</text>
+    </svg>`
+  },
+  {
+    hegeTitle: `Invisibilización en roles cívicos y de liderazgo nacional`,
+    hegeDesc: `En ilustraciones de ciudadanía, justicia o toma de decisiones públicas, los personajes afrodescendientes aparecen ausentes o relegados a oficios de servicio doméstico (Negrão, 1988).`,
+    hegeCode: `Asociación visual reiterada entre blanquitud y ejercicio del poder político, limitando los referentes de aspiración cívica del estudiantado.`,
+    hegeSvg: `<svg viewBox="0 0 260 120" width="240" height="110" aria-hidden="true">
+      <rect x="10" y="10" width="240" height="100" rx="6" fill="#FFFFFF" stroke="#D6D3CB"/>
+      <rect x="24" y="24" width="76" height="72" rx="4" fill="#E2E8F0"/>
+      <rect x="38" y="34" width="48" height="10" fill="#1E293B" opacity="0.25"/>
+      <rect x="44" y="48" width="10" height="36" fill="#1E293B" opacity="0.25"/>
+      <rect x="57" y="48" width="10" height="36" fill="#1E293B" opacity="0.25"/>
+      <rect x="70" y="48" width="10" height="36" fill="#1E293B" opacity="0.25"/>
+      <line x1="114" y1="34" x2="220" y2="34" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+      <line x1="114" y1="50" x2="190" y2="50" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <text x="114" y="88" font-family="Geist Mono, monospace" font-size="9" fill="#9A3412">EXCLUSIÓN CÍVICA</text>
+    </svg>`,
+    counterTitle: `Liderazgo afrocolombiano, derechos y construcción estatal`,
+    counterDesc: `Integra en las láminas escolares a lideresas comunitarias, juristas, impulsores de la Ley 70 de 1993 y defensores territoriales como pilares de la democracia colombiana.`,
+    counterCode: `Representación plural de la esfera pública con paridad étnica, promoviendo referentes de dignidad, participación y justicia social (De Zubiría Samper, 2006).`,
+    counterSvg: `<svg viewBox="0 0 260 120" width="240" height="110" aria-hidden="true">
+      <rect x="10" y="10" width="240" height="100" rx="6" fill="#FFFFFF" stroke="#059669"/>
+      <rect x="24" y="24" width="76" height="72" rx="4" fill="#ECFDF5"/>
+      <circle cx="50" cy="48" r="9" fill="#1E293B"/>
+      <circle cx="74" cy="48" r="9" fill="#059669"/>
+      <path d="M36 82 C36 66, 64 66, 64 82" fill="#1E293B"/>
+      <path d="M60 82 C60 66, 88 66, 88 82" fill="#059669"/>
+      <line x1="114" y1="34" x2="230" y2="34" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
+      <line x1="114" y1="50" x2="218" y2="50" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+      <text x="114" y="88" font-family="Geist Mono, monospace" font-size="9" fill="#047857">PLURALISMO Y LIDERAZGO</text>
+    </svg>`
+  }
+];
+
+const STOPLIGHT_DATA = {
+  red: {
+    badge: `Situaciones tipo II y III · Ley 1620 y Decreto 1965 de 2013`,
+    badgeClass: `dossier-pill is-terracotta`,
+    time: `Respuesta: inmediata`,
+    title: `Nivel rojo: agresión, insulto explícito o acoso racial`,
+    summary: `Requiere detener la agresión, proteger a la víctima sin confrontación forzada, documentar con rigor y remitir a Orientación Escolar y al Comité Escolar de Convivencia, según la ruta de atención integral (Congreso de la República de Colombia, 2013).`,
+    steps: [
+      { n: `01`, text: `Detener la agresión verbal o física en el acto y separar los espacios para garantizar seguridad emocional y física.` },
+      { n: `02`, text: `Brindar acogida privada al estudiante afectado, validando su dignidad sin cuestionar su relato ni minimizar el daño.` },
+      { n: `03`, text: `Registrar el incidente explícitamente como situación de discriminación racial (no como “pelea común”) y notificar a Orientación y a las familias.` },
+      { n: `04`, text: `Activar el protocolo de justicia restaurativa (5 fases) coordinado por el Comité Escolar de Convivencia.` },
+      { n: `05`, text: `Si los hechos pueden constituir un delito, la situación es tipo III: el Comité la informa de inmediato a la Policía Nacional (Ministerio de Educación Nacional de Colombia, 2013).` }
+    ]
+  },
+  yellow: {
+    badge: `Alerta temprana · Intervención formativa en el aula`,
+    badgeClass: `dossier-pill`,
+    time: `Respuesta sugerida: en la misma jornada escolar`,
+    title: `Nivel amarillo: chistes racistas, apodos y exclusión solapada`,
+    summary: `Momento clave para evitar la escalada: el docente debe interrumpir la normalización del microrracismo con pedagogía crítica y deconstrucción grupal inmediata.`,
+    steps: [
+      { n: `01`, text: `Intervenir con calma y firmeza en el momento: nombrar por qué el apodo, el chiste o la imitación del acento reproduce prejuicios.` },
+      { n: `02`, text: `Evitar el “no pasa nada” o pedirle a la víctima que “ignore” la burla; el límite ético lo fija la institución.` },
+      { n: `03`, text: `Conversar en privado al cierre de la clase con quienes emitieron la conducta para indagar creencias y acordar un cambio de trato.` },
+      { n: `04`, text: `Incorporar en la planeación semanal una microactividad de la matriz de la Cátedra (Zona B) que aborde positivamente el rasgo o el tema aludido.` },
+      { n: `05`, text: `Si la conducta se repite de forma sistemática, ya es acoso escolar (situación tipo II) y se atiende en el nivel rojo (Ministerio de Educación Nacional de Colombia, 2013).` }
+    ]
+  },
+  green: {
+    badge: `Práctica sostenida · Aula intercultural afirmativa`,
+    badgeClass: `dossier-pill is-emerald`,
+    time: `Ciclo continuo durante todo el año lectivo`,
+    title: `Nivel verde: clima afirmativo y transversalización curricular`,
+    summary: `Escenario de prevención primaria donde la afrocolombianidad hace parte orgánica de todas las áreas, las identidades se afirman y los conflictos se tramitan con empatía.`,
+    steps: [
+      { n: `01`, text: `Mantener representación plural y digna en guías, carteleras, bibliografías y ejemplos cotidianos de clase.` },
+      { n: `02`, text: `Sostener asambleas de aula periódicas para evaluar cómo se sienten las y los estudiantes en términos de respeto e inclusión.` },
+      { n: `03`, text: `Articular proyectos pedagógicos con familias y sabedores territoriales más allá de fechas conmemorativas aisladas.` },
+      { n: `04`, text: `Aplicar la prueba de salida al cierre del proceso para verificar la transferencia y la mejora continua.` }
+    ]
+  }
+};
+
+const CEA_AREAS = [
+  {
+    title: `1. Lengua Castellana y Literatura`,
+    grade: `Básica y media · Oralidad y escritura crítica`,
+    purpose: `Descentrar el canon literario eurocéntrico reconociendo la riqueza poética, narrativa y oral de la tradición afrocolombiana como patrimonio estético universal.`,
+    authors: `Manuel Zapata Olivella (“Changó, el gran putas”), Candelario Obeso (“Cantos populares de mi tierra”), Mary Grueso Romero (“Cuando los ancestros llaman”).`,
+    didactic: `Taller de lectura comparada e infografías hipertextuales (Santoveña-Casal, 2019; Schwamberger et al., 2022) analizando el ritmo del verso negro y la memoria del Pacífico sin folclorizar la voz dialectal.`,
+    eval: `Rúbrica de análisis literario contranarrativo y producción escrita de crónicas identitarias libres de estereotipos.`
+  },
+  {
+    title: `2. Ciencias Sociales e Historia`,
+    grade: `Básica y media · Memoria y ciudadanía`,
+    purpose: `Superar la enseñanza de la historia afrocolombiana reducida a la trata esclavista, destacando la agencia política del cimarronaje y el marco constitucional de derechos.`,
+    authors: `Benkos Biohó, San Basilio de Palenque, la Ley 70 de 1993 (Congreso de la República de Colombia, 1993) y el análisis de los textos escolares de Castillo Guzmán (2011).`,
+    didactic: `Líneas de tiempo interactivas y mapas conceptuales multimedia (Mayer, 2009) contrastando relatos de manuales escolares tradicionales con fuentes de resistencia palenquera.`,
+    eval: `Debate estructurado con fuentes documentales y ensayo breve sobre justicia territorial y ciudadanía pluriétnica.`
+  },
+  {
+    title: `3. Ciencias Naturales y Educación Ambiental`,
+    grade: `Básica y media · Diálogo de saberes`,
+    purpose: `Legitimar los conocimientos ecológicos, etnobotánicos y de manejo sostenible de ecosistemas desarrollados históricamente por comunidades del Pacífico y Caribe colombiano.`,
+    authors: `Saberes botánicos medicinales tradicionales, medicina ancestral de parteras y hierbateras del Pacífico, manejo comunitario de manglares y biodiversidad.`,
+    didactic: `Herbario digital colaborativo y fichas multimedia (Cabero Almenara, 2007; Sweller, 2011) que conectan la taxonomía científica occidental con los usos medicinales y ecosistémicos locales.`,
+    eval: `Proyecto de indagación científica escolar que documente una especie vegetal del territorio integrando rigor biológico y respeto epistémico.`
+  },
+  {
+    title: `4. Educación Artística y Educación Física`,
+    grade: `Básica y media · Corporalidad y estética`,
+    purpose: `Transformar la corporalidad y la música afrocolombiana de objetos de consumo exótico a lenguajes de afirmación estética, disciplina técnica y cohesión comunitaria.`,
+    authors: `Músicas de marimba de chonta y cantos tradicionales del Pacífico Sur, bullerengue, currulao, pedagogía de la imagen (Díaz Martínez, 2009).`,
+    didactic: `Laboratorio visual y coreográfico que estudia la estructura rítmica, los significados históricos de cada danza y el autorretrato dignificado frente al estigma estético.`,
+    eval: `Bitácora reflexiva corporal y muestra artística explicada conceptualmente por el estudiantado (evitando la puesta en escena sin contexto).`
+  },
+  {
+    title: `5. Matemáticas y Ética / Derechos Humanos`,
+    grade: `Básica y media · Pensamiento crítico cuantitativo`,
+    purpose: `Usar el razonamiento estadístico y el análisis ético para comprender objetivamente las brechas socioeconómicas y raciales documentadas en Colombia.`,
+    authors: `Viáfara López (2017) sobre movilidad social y color de piel en Colombia; Alcaldía de Santiago de Cali (2024) sobre la distribución de la población afrodescendiente en la ciudad; Convención Internacional sobre la Eliminación de todas las Formas de Discriminación Racial (ONU, 1965).`,
+    didactic: `Lectura guiada de tablas y gráficos de barras sobre ingresos, cobertura educativa y distribución socioespacial en Cali, formulando problemas de proporciones, tasas y porcentajes reales.`,
+    eval: `Informe estadístico-ético escolar donde el estudiante interpreta datos reales de desigualdad y propone acciones locales basadas en derechos humanos.`
+  }
+];
+
+const DIAGNOSTIC_INDICATORS = [
+  `1. En el currículo y las guías de clase se incluyen referentes intelectuales, científicos y literarios afrocolombianos de forma transversal y no solo en fechas conmemorativas.`,
+  `2. El equipo docente interviene de manera inmediata y formativa cuando escucha apodos estéticos (“pelo malo”), chistes racistas o burlas a la entonación regional.`,
+  `3. Los manuales, carteleras y presentaciones visuales del aula han sido revisados para eliminar representaciones de subordinación, exotismo o folclorización.`,
+  `4. Se implementan de manera efectiva y documentada los contenidos de la Cátedra de Estudios Afrocolombianos (Decreto 1122 de 1998) en el plan de estudios.`,
+  `5. Las expectativas académicas hacia estudiantes afrodescendientes se expresan con el mismo rigor, estímulo y proyección profesional que hacia el resto del grupo.`,
+  `6. El manual de convivencia distingue claramente la discriminación racial como vulneración específica de derechos y evita catalogarla como “broma” o conflicto menor.`,
+  `7. La escuela promueve espacios de autorreconocimiento étnico positivo y escucha segura para estudiantes, familias y docentes.`,
+  `8. Ante incidentes de racismo escolar se aplican rutas de mediación y justicia restaurativa en lugar de salidas exclusivamente punitivas o de silencio administrativo.`
+];
+
+const RESTORATIVE_PHASES = [
+  {
+    kicker: `Fase 01 · Protección inmediata`,
+    title: `Contención emocional y resguardo`,
+    desc: `Priorizar el bienestar psicológico y físico del estudiante afectado en un espacio tranquilo, evitando careos prematuros con quien agredió y escuchando su vivencia sin juicios.`,
+    script: `“Tu bienestar y dignidad son nuestra prioridad. Lo ocurrido no es tu culpa ni debes tolerarlo como algo normal; vamos a atender esta situación con seriedad”.`,
+    actors: `Responsables: Docente de aula y Orientación Escolar`
+  },
+  {
+    kicker: `Fase 02 · Claridad ética`,
+    title: `Reconocimiento explícito del daño racial`,
+    desc: `Nombrar la conducta por su naturaleza real (discriminación o microrracismo), ayudando a quien cometió la falta a comprender el impacto objetivo más allá de su “intención de bromear”.`,
+    script: `“Aunque digas que era una broma, esta expresión reproduce un estigma histórico que hiere y excluye a un compañero. Reconocer el daño es el primer paso para repararlo”.`,
+    actors: `Responsables: Orientación Escolar y Coordinación de Convivencia`
+  },
+  {
+    kicker: `Fase 03 · Diálogo mediado`,
+    title: `Círculo de la palabra y escucha activa`,
+    desc: `Si la persona afectada acepta voluntariamente, realizar un círculo restaurativo guiado donde se comparta cómo afecta el racismo la vida escolar y se construya empatía genuina.`,
+    script: `“¿Qué sentiste cuando ocurrió? ¿Qué comprendemos ahora sobre cómo nuestras palabras y actitudes afectan la convivencia de toda la comunidad?”.`,
+    actors: `Responsables: Mediador escolar, estudiantes implicados y docentes`
+  },
+  {
+    kicker: `Fase 04 · Acción transformadora`,
+    title: `Compromiso colectivo de reparación pedagógica`,
+    desc: `Acordar acciones concretas de reparación formativa (investigación sobre referentes afrocolombianos, pieza pedagógica para el curso, pacto de aula) que sustituyan el castigo estéril.`,
+    script: `“¿Qué acción concreta vas a realizar para reparar la confianza dañada y aportar a un aula libre de discriminación durante este periodo?”.`,
+    actors: `Responsables: Comité de Convivencia, estudiantes y familias`
+  },
+  {
+    kicker: `Fase 05 · Sostenibilidad`,
+    title: `Seguimiento institucional y ajuste curricular`,
+    desc: `Verificar en fechas acordadas (por ejemplo, a los 15 y a los 30 días) la no repetición, el clima del grupo y la incorporación de contenidos de la Cátedra en la asignatura donde surgió o se detectó la tensión.`,
+    script: `“Revisemos en equipo cómo ha evolucionado la convivencia en el curso y qué ajustes pedagógicos permanentes requiere el área”.`,
+    actors: `Responsables: Directivos docentes, Orientación y Consejo Académico`
+  }
+];
+
+const DECALOGUE_PRINCIPLES = [
+  { id: 1, title: `Nombrar el racismo con rigor`, text: `Evitar eufemismos que diluyen la discriminación racial en “conflictos de convivencia” genéricos.` },
+  { id: 2, title: `Nunca validar la excusa del chiste`, text: `Interrumpir todo humor que inferiorice rasgos físicos, origen territorial o acentos.` },
+  { id: 3, title: `Altas expectativas para todos`, text: `Vigilar activamente nuestros sesgos inconscientes al evaluar y proyectar capacidades académicas.` },
+  { id: 4, title: `Descolonizar los materiales`, text: `Auditar imágenes, guías y textos escolares para erradicar estereotipos de sumisión o exotismo.` },
+  { id: 5, title: `Transversalizar la Cátedra todo el año`, text: `Integrar saberes afrocolombianos en ciencias, literatura, arte y matemáticas más allá de mayo.` },
+  { id: 6, title: `Validar la estética y corporalidad`, text: `Proteger la identidad física y el cabello afro natural frente a normas estéticas excluyentes.` },
+  { id: 7, title: `Escuchar sin revictimizar`, text: `Acompañar a quien denuncia racismo con credibilidad, contención y confidencialidad.` },
+  { id: 8, title: `Priorizar la justicia restaurativa`, text: `Transformar las faltas en aprendizajes críticos de reparación y no en expulsiones silenciosas.` },
+  { id: 9, title: `Formación docente continua`, text: `Reconocer los propios vacíos teóricos sobre afrocolombianidad y actualizarse en comunidad.` },
+  { id: 10, title: `Corresponsabilidad con familias`, text: `Tejer alianzas respetuosas con padres, madres y territorios afrodescendientes.` }
+];
+
+const SURVEY_ITEMS = {
+  pre: [
+    {
+      id: `pre_1`,
+      q: `1. ¿Considera usted que en su institución educativa existen expresiones cotidianas (chistes, apodos o comentarios) basadas en el color de piel o el acento regional?`,
+      opts: [`Nunca se presentan`, `Ocurren de forma aislada como bromas`, `Se presentan con frecuencia y requieren intervención`]
+    },
+    {
+      id: `pre_2`,
+      q: `2. ¿Qué nivel de conocimiento práctico posee sobre los lineamientos curriculares de la Cátedra de Estudios Afrocolombianos (Decreto 1122 de 1998)?`,
+      opts: [`Desconozco su alcance operativo`, `Conozco la norma pero no la aplico en mi área`, `La transversalizo sistemáticamente en mis planeaciones`]
+    },
+    {
+      id: `pre_3`,
+      q: `3. Cuando se aborda la historia afrocolombiana en los textos disponibles, ¿qué enfoque predomina?`,
+      opts: [`Esclavización colonial y fechas folclóricas`, `Mención parcial sin referentes científicos/literarios`, `Aportes integrales históricos, científicos y actuales`]
+    }
+  ],
+  post: [
+    {
+      id: `post_1`,
+      q: `1. Tras explorar las Infografías 1 y 2, ¿qué capacidad siente tener para responder pedagógicamente de forma inmediata ante un microrracismo en aula?`,
+      opts: [`Aún requiero acompañamiento`, `Puedo intervenir verbalmente con pautas básicas`, `Cuento con protocolo claro y lenguaje restaurativo`]
+    },
+    {
+      id: `post_2`,
+      q: `2. ¿Ha identificado al menos una estrategia de la matriz de la Cátedra aplicable directamente en su próxima unidad didáctica?`,
+      opts: [`En revisión inicial`, `Sí, en planeación parcial`, `Sí, lista para implementar y evaluar con TIC`]
+    },
+    {
+      id: `post_3`,
+      q: `3. ¿Cómo valora la transición de sanciones punitivas hacia el protocolo de Justicia Restaurativa de 5 fases en su contexto escolar?`,
+      opts: [`Difícil de aplicar sin apoyo directivo`, `Viable de forma progresiva en orientación`, `Altamente pertinente para transformar el clima escolar`]
+    }
+  ]
+};
+
+const BIBLIOGRAPHY_DATA = [
+  { cat: `tic`, ref: `Acaso, M. (2013). <i>rEDUvolution. Hacer la revolución en la educación</i>. Paidós Contextos.` },
+  { cat: `edu`, ref: `Alcaldía de Santiago de Cali. (2024, 18 de agosto). <i>Durante el Petronio, la Secretaría de Paz y Cultura Ciudadana de Cali realizó sondeo para conocer las dinámicas de discriminación en Cali</i>. https://www.cali.gov.co/publicaciones/182492/durante-el-petronio-la-secretaria-de-paz-y-cultura-ciudadana-de-cali-realizo-sondeo-para-conocer-las-dinamicas-de-discriminacion-en-cali/` },
+  { cat: `tic`, ref: `Area Moreira, M., Gros Salvat, B., y Marzal García-Quismondo, M. Á. (2008). <i>Alfabetizaciones y tecnologías de la información y la comunicación</i>. Editorial Síntesis.` },
+  { cat: `tic`, ref: `Bautista Vallejo, J. M., y Aguaded Gómez, J. I. (2002). Diseño de materiales curriculares: criterios didácticos para su elaboración y evaluación. <i>Aula Abierta</i>, (80), 139–152. https://dialnet.unirioja.es/servlet/articulo?codigo=307653` },
+  { cat: `tic`, ref: `Bravo Ramos, J. L. (2004). Los medios de enseñanza: clasificación, selección y aplicación. <i>Pixel-Bit. Revista de Medios y Educación</i>, (24), 113–124. https://recyt.fecyt.es/index.php/pixel/article/view/61236` },
+  { cat: `tic`, ref: `Cabero Almenara, J. (2007). <i>Nuevas tecnologías aplicadas a la educación</i>. McGraw-Hill Interamericana.` },
+  { cat: `edu`, ref: `Castillo Guzmán, E. (2011). “La letra con raza, entra”: racismo, textos escolares y escritura pedagógica afrocolombiana. <i>Pedagogía y Saberes</i>, (34), 61–73.` },
+  { cat: `edu`, ref: `Centro de Estudios Afrodiaspóricos. (2016). <i>Análisis de las percepciones sobre la diversidad y el auto-reconocimiento étnico en instituciones educativas oficiales de Cali</i>. Universidad Icesi; Secretaría de Educación Municipal de Cali. https://www.icesi.edu.co/centros/images/Centros/ceaf/pdf/Informe_CEAF_web.pdf` },
+  { cat: `norma`, ref: `Congreso de la República de Colombia. (1993). <i>Ley 70 de 1993. Por la cual se desarrolla el artículo transitorio 55 de la Constitución Política</i>. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=7388` },
+  { cat: `norma`, ref: `Congreso de la República de Colombia. (2013). <i>Ley 1620 de 2013. Por la cual se crea el Sistema Nacional de Convivencia Escolar y Formación para el Ejercicio de los Derechos Humanos, la Educación para la Sexualidad y la Prevención y Mitigación de la Violencia Escolar</i>. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=52287` },
+  { cat: `edu`, ref: `De Zubiría Samper, S. (2006). Educación, justicia social y diversidad cultural. <i>Pedagogía y Saberes</i>, (24), 59–66. https://doi.org/10.17227/01212494.24pys59.66` },
+  { cat: `tic`, ref: `Díaz Martínez, Á. M. (2009). Imagen y pedagogía. <i>Cuadernos de Lingüística Hispánica</i>, (13), 143–154. https://dialnet.unirioja.es/servlet/articulo?codigo=3322198` },
+  { cat: `tic`, ref: `Mayer, R. E. (2009). <i>Multimedia learning</i> (2.ª ed.). Cambridge University Press.` },
+  { cat: `edu`, ref: `Mena García, M. I. (2019). El lugar del racismo y de la discriminación racial en las memorias de la Afroeducación. <i>Perspectiva, 37</i>(2), 359–377. https://doi.org/10.5007/2175-795X.2019.e59329` },
+  { cat: `norma`, ref: `Ministerio de Educación Nacional de Colombia. (1998). <i>Decreto 1122 de 1998. Por el cual se expiden normas para el desarrollo de la Cátedra de Estudios Afrocolombianos, en todos los establecimientos de educación formal del país y se dictan otras disposiciones</i>. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1498` },
+  { cat: `norma`, ref: `Ministerio de Educación Nacional de Colombia. (2013). <i>Decreto 1965 de 2013. Por el cual se reglamenta la Ley 1620 de 2013, que crea el Sistema Nacional de Convivencia Escolar y Formación para el Ejercicio de los Derechos Humanos, la Educación para la Sexualidad y la Prevención y Mitigación de la Violencia Escolar</i>. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=54537` },
+  { cat: `edu`, ref: `Negrão, E. V. (1988). Preconceitos e discriminações raciais em livros didáticos. <i>Cadernos de Pesquisa</i>, (65), 52–65.` },
+  { cat: `socio`, ref: `Organización de las Naciones Unidas. (1965). <i>Convención Internacional sobre la Eliminación de todas las Formas de Discriminación Racial</i> (Resolución 2106 A [XX] de la Asamblea General).` },
+  { cat: `tic`, ref: `Santoveña-Casal, S. (2019). <i>Análisis de pedagogías digitales. Comunicación, redes sociales y nuevas narrativas</i>. Editorial Octaedro.` },
+  { cat: `tic`, ref: `Schwamberger, C., Armella, J., Carpentieri, Y., y Dafunchio, S. (2022). Maneras del decir: producción audiovisual y escuela secundaria. Un estudio sociopedagógico en la Región Metropolitana de Buenos Aires. <i>Revista de Estudios Sociales</i>, (79), 94–107. https://doi.org/10.7440/res79.2022.06` },
+  { cat: `socio`, ref: `Sue, D. W., Capodilupo, C. M., Torino, G. C., Bucceri, J. M., Holder, A. M. B., Nadal, K. L., y Esquilin, M. (2007). Racial microaggressions in everyday life: Implications for clinical practice. <i>American Psychologist, 62</i>(4), 271–286. https://doi.org/10.1037/0003-066X.62.4.271` },
+  { cat: `tic`, ref: `Sweller, J. (2011). Cognitive load theory. En J. P. Mestre y B. H. Ross (Eds.), <i>The psychology of learning and motivation: Cognition in education</i> (Vol. 55, pp. 37–76). Academic Press.` },
+  { cat: `socio`, ref: `Taguieff, P.-A. (2001). El racismo. <i>Debate Feminista, 24</i>, 3–14.` },
+  { cat: `socio`, ref: `Tocqueville, A. de. (2002). <i>La democracia en América</i>. Fondo de Cultura Económica.` },
+  { cat: `tic`, ref: `Valderrama-Hernández, R. (2012). <i>Pedagogía social y territorio: participación para innovar en la práctica educativa</i> [Tesis doctoral, Universidad de Sevilla]. Dialnet. https://dialnet.unirioja.es/servlet/tesis?codigo=43758` },
+  { cat: `edu`, ref: `Velasco Cruz, S. (2016). Racismo y educación en México. <i>Revista Mexicana de Ciencias Políticas y Sociales, 61</i>(226), 379–408.` },
+  { cat: `edu`, ref: `Viáfara López, C. A. (2017). Movilidad social intergeneracional de acuerdo al color de la piel en Colombia. <i>Sociedad y Economía</i>, (33), 263–287. https://www.redalyc.org/articulo.oa?id=99654715011` },
+  { cat: `socio`, ref: `Wade, P. (2000). <i>Raza y etnicidad en Latinoamérica</i>. Ediciones Abya-Yala.` },
+  { cat: `socio`, ref: `Weber, M. (2002). <i>Economía y sociedad: esbozo de sociología comprensiva</i>. Fondo de Cultura Económica.` }
+];
+
+// ============================================================
+// ESTADO DE LA APLICACIÓN + PERSISTENCIA CON NOTEBOOKAPPAPI
+// ============================================================
+let appState = {
+  icebergLayer: 'visible',
+  phraseIndex: 0,
+  semioticIndex: 0,
+  signal: 'red',
+  ceaArea: 0,
+  diagnosticScores: {},
+  restorativePhase: 0,
+  adoptedPrinciples: [],
+  surveyMode: 'pre',
+  surveyAnswers: {},
+  bibFilter: 'all',
+  bibQuery: ''
+};
+
+function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    window.notebookAppApi.setAppState(appState).catch(function() {});
+  }
+}
+
+// ============================================================
+// FUNCIONES INTERACTIVAS (DECLARADAS CON function PARA HOISTING)
+// ============================================================
+function selectIcebergLayer(layerKey) {
+  if (!ICEBERG_DATA[layerKey]) return;
+  appState.icebergLayer = layerKey;
+  const data = ICEBERG_DATA[layerKey];
+
+  const kicker = document.getElementById('iceberg-detail-kicker');
+  const title = document.getElementById('iceberg-detail-title');
+  const desc = document.getElementById('iceberg-detail-desc');
+  const ev = document.getElementById('iceberg-detail-evidence');
+  const tagsEl = document.getElementById('iceberg-detail-tags');
+
+  if (kicker) kicker.textContent = data.kicker;
+  if (title) title.textContent = data.title;
+  if (desc) desc.textContent = data.desc;
+  if (ev) ev.textContent = data.evidence;
+  if (tagsEl) {
+    tagsEl.innerHTML = data.tags.map(function(t) {
+      return `<span class="meta-chip">${t}</span>`;
+    }).join('');
+  }
+
+  ['visible', 'micro', 'structural'].forEach(function(k) {
+    const btn = document.getElementById('btn-layer-' + k);
+    if (btn) { btn.classList.toggle('is-active', k === layerKey); btn.setAttribute('aria-pressed', String(k === layerKey)); }
+  });
+
+  persistState();
+}
+
+function selectPhrase(idx) {
+  if (!PHRASE_CASES[idx]) return;
+  appState.phraseIndex = idx;
+  const item = PHRASE_CASES[idx];
+
+  const pText = document.getElementById('q-phrase-text');
+  const pCtx = document.getElementById('q-phrase-context');
+  const cTitle = document.getElementById('q-colonial-title');
+  const cText = document.getElementById('q-colonial-text');
+  const iTitle = document.getElementById('q-impact-title');
+  const iText = document.getElementById('q-impact-text');
+  const rTitle = document.getElementById('q-restorative-title');
+  const rText = document.getElementById('q-restorative-text');
+
+  if (pText) pText.textContent = item.phrase;
+  if (pCtx) pCtx.textContent = item.context;
+  if (cTitle) cTitle.textContent = item.colonialTitle;
+  if (cText) cText.textContent = item.colonialText;
+  if (iTitle) iTitle.textContent = item.impactTitle;
+  if (iText) iText.textContent = item.impactText;
+  if (rTitle) rTitle.textContent = item.restorativeTitle;
+  if (rText) rText.textContent = item.restorativeText;
+
+  PHRASE_CASES.forEach(function(_, i) {
+    const btn = document.getElementById('phrase-btn-' + i);
+    if (btn) { btn.classList.toggle('is-active', i === idx); btn.setAttribute('aria-pressed', String(i === idx)); }
+  });
+  persistState();
+}
+
+function selectSemiotic(idx) {
+  if (!SEMIOTIC_CASES[idx]) return;
+  appState.semioticIndex = idx;
+  const item = SEMIOTIC_CASES[idx];
+
+  const hSvg = document.getElementById('semi-hege-svg');
+  const hTitle = document.getElementById('semi-hege-title');
+  const hDesc = document.getElementById('semi-hege-desc');
+  const hCode = document.getElementById('semi-hege-code');
+
+  const cSvg = document.getElementById('semi-counter-svg');
+  const cTitle = document.getElementById('semi-counter-title');
+  const cDesc = document.getElementById('semi-counter-desc');
+  const cCode = document.getElementById('semi-counter-code');
+
+  if (hSvg) hSvg.innerHTML = item.hegeSvg;
+  if (hTitle) hTitle.textContent = item.hegeTitle;
+  if (hDesc) hDesc.textContent = item.hegeDesc;
+  if (hCode) hCode.textContent = item.hegeCode;
+
+  if (cSvg) cSvg.innerHTML = item.counterSvg;
+  if (cTitle) cTitle.textContent = item.counterTitle;
+  if (cDesc) cDesc.textContent = item.counterDesc;
+  if (cCode) cCode.textContent = item.counterCode;
+
+  SEMIOTIC_CASES.forEach(function(_, i) {
+    const btn = document.getElementById('semi-btn-' + i);
+    if (btn) { btn.classList.toggle('is-active', i === idx); btn.setAttribute('aria-pressed', String(i === idx)); }
+  });
+  persistState();
+}
+
+function selectSignal(level) {
+  if (!STOPLIGHT_DATA[level]) return;
+  appState.signal = level;
+  const data = STOPLIGHT_DATA[level];
+
+  const badge = document.getElementById('sig-badge');
+  const time = document.getElementById('sig-time');
+  const title = document.getElementById('sig-title');
+  const summary = document.getElementById('sig-summary');
+  const stepsEl = document.getElementById('sig-steps');
+
+  if (badge) {
+    badge.className = data.badgeClass;
+    badge.textContent = data.badge;
+  }
+  if (time) time.textContent = data.time;
+  if (title) title.textContent = data.title;
+  if (summary) summary.textContent = data.summary;
+  if (stepsEl) {
+    stepsEl.innerHTML = data.steps.map(function(s) {
+      return `<div class="protocol-step"><div class="step-index">${s.n}</div><p style="margin:0;font-size:0.9375rem;">${s.text}</p></div>`;
+    }).join('');
+  }
+
+  ['red', 'yellow', 'green'].forEach(function(k) {
+    const btn = document.getElementById('sig-btn-' + k);
+    if (btn) { btn.classList.toggle('is-active', k === level); btn.setAttribute('aria-pressed', String(k === level)); }
+  });
+  persistState();
+}
+
+function selectCeaArea(idx) {
+  if (!CEA_AREAS[idx]) return;
+  appState.ceaArea = idx;
+  const item = CEA_AREAS[idx];
+
+  const title = document.getElementById('cea-area-title');
+  const grade = document.getElementById('cea-area-grade');
+  const purpose = document.getElementById('cea-area-purpose');
+  const authors = document.getElementById('cea-area-authors');
+  const didactic = document.getElementById('cea-area-didactic');
+  const ev = document.getElementById('cea-area-eval');
+
+  if (title) title.textContent = item.title;
+  if (grade) grade.textContent = item.grade;
+  if (purpose) purpose.textContent = item.purpose;
+  if (authors) authors.textContent = item.authors;
+  if (didactic) didactic.textContent = item.didactic;
+  if (ev) ev.textContent = item.eval;
+
+  CEA_AREAS.forEach(function(_, i) {
+    const btn = document.getElementById('cea-tab-' + i);
+    if (btn) { btn.classList.toggle('is-active', i === idx); btn.setAttribute('aria-pressed', String(i === idx)); }
+  });
+  persistState();
+}
+
+function renderDiagnosticList() {
+  const container = document.getElementById('indicator-list');
+  if (!container) return;
+
+  container.innerHTML = DIAGNOSTIC_INDICATORS.map(function(qText, idx) {
+    const val = appState.diagnosticScores[idx];
+    const opts = [
+      { score: 0, label: `0 · Ausente` },
+      { score: 1, label: `1 · En proceso` },
+      { score: 2, label: `2 · Consolidado` }
+    ];
+    return `
+      <div class="indicator-item">
+        <p class="indicator-q">${qText}</p>
+        <div class="scale-group" role="group" aria-label="Indicador ${idx + 1}">
+          ${opts.map(function(o) {
+            const selected = val === o.score ? 'is-selected' : '';
+            return `<button type="button" class="scale-opt ${selected}" aria-pressed="${val === o.score}" onclick="setDiagnosticScore(${idx}, ${o.score})">${o.label}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  updateDiagnosticSummary();
+}
+
+function setDiagnosticScore(idx, score) {
+  appState.diagnosticScores[idx] = score;
+  renderDiagnosticList();
+  persistState();
+}
+
+function updateDiagnosticSummary() {
+  const keys = Object.keys(appState.diagnosticScores);
+  const n = DIAGNOSTIC_INDICATORS.length;
+  let total = 0;
+  keys.forEach(function(k) { total += Number(appState.diagnosticScores[k] || 0); });
+
+  const scoreEl = document.getElementById('diag-score-num');
+  const fillEl = document.getElementById('diag-progress-fill');
+  const badgeEl = document.getElementById('diag-level-badge');
+  const titleEl = document.getElementById('diag-level-title');
+  const feedEl = document.getElementById('diag-level-feedback');
+
+  if (scoreEl) scoreEl.textContent = String(total);
+  const pct = Math.round((total / (n * 2)) * 100);
+  if (fillEl) fillEl.style.width = pct + '%';
+
+  if (keys.length < n) {
+    if (badgeEl) { badgeEl.className = 'dossier-pill'; badgeEl.textContent = `En curso (${keys.length}/${n})`; }
+    if (titleEl) titleEl.textContent = `Complete los ${n} indicadores observables`;
+    if (feedEl) feedEl.textContent = `Evalúe cada práctica en su institución o aula (0 = Ausente, 1 = En proceso, 2 = Consolidado). Al responder los ${n} indicadores verá su clasificación en tres niveles: crítico, en transición o afirmativo.`;
+    if (fillEl) fillEl.style.backgroundColor = 'var(--primary)';
+  } else if (total <= 5) {
+    if (badgeEl) { badgeEl.className = 'dossier-pill is-terracotta'; badgeEl.textContent = `Nivel crítico`; }
+    if (titleEl) titleEl.textContent = `Nivel crítico: riesgo alto de currículo oculto y naturalización`;
+    if (feedEl) feedEl.textContent = `Predomina la invisibilización de la Cátedra y la tolerancia frente a microrracismos. Se recomienda activar la sensibilización docente, auditar los materiales escolares y aplicar la prueba de entrada.`;
+    if (fillEl) fillEl.style.backgroundColor = 'var(--secondary)';
+  } else if (total <= 11) {
+    if (badgeEl) { badgeEl.className = 'dossier-pill'; badgeEl.textContent = `Nivel en transición`; }
+    if (titleEl) titleEl.textContent = `Nivel en transición: iniciativas parciales sin articulación`;
+    if (feedEl) feedEl.textContent = `Existen acciones de buena voluntad o conmemoraciones puntuales, pero falta transversalidad curricular sostenida y rutas restaurativas formales. Utilice la matriz de la Cátedra (Zona B) para consolidar el plan.`;
+    if (fillEl) fillEl.style.backgroundColor = 'var(--primary-container)';
+  } else {
+    if (badgeEl) { badgeEl.className = 'dossier-pill is-emerald'; badgeEl.textContent = `Nivel afirmativo`; }
+    if (titleEl) titleEl.textContent = `Nivel afirmativo: clima escolar intercultural y justicia epistémica`;
+    if (feedEl) feedEl.textContent = `La comunidad educativa evidencia prácticas consolidadas de reconocimiento étnico, intervención temprana y transversalización curricular. Sistematice esta experiencia y aplique la prueba de salida.`;
+    if (fillEl) fillEl.style.backgroundColor = 'var(--emerald)';
+  }
+
+  updateNavProgressBadge();
+}
+
+function handleResetDiagnostic(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.innerHTML = `<span>Confirmar reinicio</span>`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.innerHTML = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reiniciar autodiagnóstico</span>`;
+  appState.diagnosticScores = {};
+  renderDiagnosticList();
+  persistState();
+}
+
+let downloadsApi = null;
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('downloads').then(function(dl) { downloadsApi = dl; }).catch(function() {});
+}
+
+function exportDiagnosticReport() {
+  const msgEl = document.getElementById('diag-export-msg');
+  const filename = 'autodiagnostico_clima_antirracista.csv';
+  let csv = 'Indicador;Descripción;Puntaje\n';
+  let total = 0;
+  DIAGNOSTIC_INDICATORS.forEach(function(q, idx) {
+    const val = appState.diagnosticScores[idx] !== undefined ? appState.diagnosticScores[idx] : 'Sin responder';
+    if (typeof val === 'number') total += val;
+    csv += `${idx + 1};"${q.replace(/"/g, '""')}";${val}\n`;
+  });
+  csv += `TOTAL;Puntaje global (máximo 16);${total}\n`;
+
+  if (window.claude && typeof window.claude.use === 'function') {
+    const doneMsg = `Archivo ${filename} generado (${total}/16 pts).`;
+    const failMsg = `No se pudo descargar en esta vista. Puntaje: ${total}/16.`;
+    const saveWith = function(dl) {
+      if (!dl) { if (msgEl) msgEl.textContent = failMsg; return; }
+      dl.save({ filename: filename, data: '\uFEFF' + csv }).then(function() {
+        if (msgEl) msgEl.textContent = doneMsg;
+      }).catch(function(err) {
+        if (msgEl) msgEl.textContent = (err && err.code === 'declined') ? 'Descarga cancelada.' : failMsg;
+      });
+    };
+    if (downloadsApi) { saveWith(downloadsApi); }
+    else { window.claude.use('downloads').then(saveWith).catch(function() { if (msgEl) msgEl.textContent = failMsg; }); }
+    return;
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({ content: csv, contentType: 'text/csv', encoding: 'UTF-8', filename: filename });
+  } else {
+    try {
+      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+    } catch (e) {
+      if (msgEl) msgEl.textContent = `Este navegador no permitió la descarga. Puntaje: ${total}/16.`;
+      return;
+    }
+  }
+  if (msgEl) msgEl.textContent = `Archivo ${filename} generado (${total}/16 pts).`;
+}
+
+function selectRestorative(idx) {
+  if (!RESTORATIVE_PHASES[idx]) return;
+  appState.restorativePhase = idx;
+  const item = RESTORATIVE_PHASES[idx];
+
+  const kicker = document.getElementById('rest-kicker');
+  const title = document.getElementById('rest-title');
+  const desc = document.getElementById('rest-desc');
+  const script = document.getElementById('rest-script');
+  const actors = document.getElementById('rest-actors');
+
+  if (kicker) kicker.textContent = item.kicker;
+  if (title) title.textContent = item.title;
+  if (desc) desc.textContent = item.desc;
+  if (script) script.textContent = item.script;
+  if (actors) actors.textContent = item.actors;
+
+  RESTORATIVE_PHASES.forEach(function(_, i) {
+    const node = document.getElementById('flow-node-' + i);
+    if (node) { node.classList.toggle('is-active', i === idx); node.setAttribute('aria-pressed', String(i === idx)); }
+  });
+  persistState();
+}
+
+function stepRestorative(delta) {
+  const next = (appState.restorativePhase + delta + RESTORATIVE_PHASES.length) % RESTORATIVE_PHASES.length;
+  selectRestorative(next);
+}
+
+function renderDecalogue() {
+  const grid = document.getElementById('decalogue-grid');
+  const counter = document.getElementById('decalogue-counter');
+  if (!grid) return;
+
+  grid.innerHTML = DECALOGUE_PRINCIPLES.map(function(p) {
+    const adopted = appState.adoptedPrinciples.indexOf(p.id) !== -1;
+    return `
+      <button type="button" class="decalogue-card ${adopted ? 'is-adopted' : ''}" aria-pressed="${adopted}" onclick="togglePrinciple(${p.id})">
+        <div>
+          <div class="decalogue-top">
+            <span class="index-num">PRINCIPIO ${p.id < 10 ? '0' + p.id : p.id}</span>
+            <span class="meta-chip">${adopted ? 'Adoptado' : 'Marcar compromiso'}</span>
+          </div>
+          <h4 style="margin:0.5rem 0 0.25rem;font-family:var(--font-headline);font-size:1.125rem;color:var(--on-surface);">${p.title}</h4>
+          <p style="margin:0;font-size:0.875rem;color:var(--on-surface-variant);">${p.text}</p>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  if (counter) {
+    counter.textContent = `${appState.adoptedPrinciples.length} / 10 principios adoptados`;
+  }
+  updateNavProgressBadge();
+}
+
+function togglePrinciple(id) {
+  const pos = appState.adoptedPrinciples.indexOf(id);
+  if (pos === -1) {
+    appState.adoptedPrinciples.push(id);
+  } else {
+    appState.adoptedPrinciples.splice(pos, 1);
+  }
+  renderDecalogue();
+  persistState();
+}
+
+function updateNavProgressBadge() {
+  const el = document.getElementById('nav-progress-text');
+  if (!el) return;
+  const diagCount = Object.keys(appState.diagnosticScores).length;
+  const decCount = appState.adoptedPrinciples.length;
+  el.textContent = `Autodiagnóstico: ${diagCount}/8 · Decálogo: ${decCount}/10`;
+}
+
+function copyFormLink() {
+  const feedback = document.getElementById('copy-form-feedback');
+  const formRef = 'https://forms.gle/iYVzPYqBc5B7PB1C6';
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(formRef).then(function() {
+      if (feedback) feedback.textContent = `Enlace copiado al portapapeles: ${formRef}`;
+    }).catch(function() {
+      if (feedback) feedback.textContent = `Copie manualmente la dirección oficial: ${formRef}`;
+    });
+  } else {
+    if (feedback) feedback.textContent = `Dirección oficial del instrumento: ${formRef}`;
+  }
+}
+
+function switchSurveyMode(mode) {
+  if (!SURVEY_ITEMS[mode]) return;
+  appState.surveyMode = mode;
+
+  const preBtn = document.getElementById('mode-pre-btn');
+  const postBtn = document.getElementById('mode-post-btn');
+  const desc = document.getElementById('survey-mode-desc');
+  const submitLabel = document.getElementById('survey-submit-label');
+  const msg = document.getElementById('survey-submit-msg');
+
+  if (preBtn) { preBtn.classList.toggle('is-active', mode === 'pre'); preBtn.setAttribute('aria-pressed', String(mode === 'pre')); }
+  if (postBtn) { postBtn.classList.toggle('is-active', mode === 'post'); postBtn.setAttribute('aria-pressed', String(mode === 'post')); }
+  if (msg) msg.textContent = '';
+
+  if (desc) {
+    desc.textContent = mode === 'pre'
+      ? `Antes de la ruta: responda para usted estas tres preguntas sobre su punto de partida. Las respuestas no se envían ni se guardan.`
+      : `Después de la ruta: vuelva a responder para comparar con su punto de partida. Las respuestas no se envían ni se guardan.`;
+  }
+  if (submitLabel) {
+    submitLabel.textContent = `Ver mi resumen`;
+  }
+
+  renderSurveyQuestions();
+  persistState();
+}
+
+function renderSurveyQuestions() {
+  const container = document.getElementById('survey-questions-container');
+  if (!container) return;
+  const items = SURVEY_ITEMS[appState.surveyMode] || [];
+
+  container.innerHTML = items.map(function(item) {
+    const saved = appState.surveyAnswers[item.id];
+    return `
+      <div class="indicator-item" style="background:var(--surface-container);">
+        <p class="indicator-q">${item.q}</p>
+        <div style="display:grid;gap:0.35rem;">
+          ${item.opts.map(function(optText, oIdx) {
+            const sel = saved === oIdx ? 'is-selected' : '';
+            return `<button type="button" class="scale-opt ${sel}" style="text-align:left;" aria-pressed="${saved === oIdx}" onclick="setSurveyAnswer('${item.id}', ${oIdx})">${optText}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setSurveyAnswer(qId, oIdx) {
+  appState.surveyAnswers[qId] = oIdx;
+  renderSurveyQuestions();
+  persistState();
+}
+
+function submitSurveyPreview(event) {
+  event.preventDefault();
+  const msg = document.getElementById('survey-submit-msg');
+  const mode = appState.surveyMode;
+  const items = SURVEY_ITEMS[mode] || [];
+  const answered = items.filter(function(it) { return appState.surveyAnswers[it.id] !== undefined; }).length;
+  if (answered < items.length) {
+    if (msg) {
+      msg.style.color = '#9A3412';
+      msg.textContent = `Responda las ${items.length} preguntas (${answered}/${items.length}).`;
+    }
+    return;
+  }
+  if (msg) {
+    msg.style.color = '#047857';
+    msg.textContent = `Listo: respondió las ${items.length} preguntas. Para registrar su participación, responda el formulario de Google Forms.`;
+  }
+}
+
+const BIB_CATS = {
+  socio: `Sociología y racismo`,
+  edu: `Educación y contexto afro`,
+  tic: `Diseño didáctico y TIC`,
+  norma: `Normativa`
+};
+
+function updateBibCounts() {
+  const all = document.getElementById('bib-filter-all');
+  if (all) all.textContent = `Todos (${BIBLIOGRAPHY_DATA.length})`;
+  Object.keys(BIB_CATS).forEach(function(c) {
+    const btn = document.getElementById('bib-filter-' + c);
+    const count = BIBLIOGRAPHY_DATA.filter(function(e) { return e.cat === c; }).length;
+    if (btn) btn.textContent = `${BIB_CATS[c]} (${count})`;
+  });
+}
+
+function filterBibliography(cat) {
+  if (cat !== 'all' && !BIB_CATS[cat]) cat = 'all';
+  appState.bibFilter = cat;
+  ['all'].concat(Object.keys(BIB_CATS)).forEach(function(c) {
+    const btn = document.getElementById('bib-filter-' + c);
+    if (btn) { btn.classList.toggle('is-active', c === cat); btn.setAttribute('aria-pressed', String(c === cat)); }
+  });
+  renderBibliography();
+  persistState();
+}
+
+function searchBibliography(query) {
+  appState.bibQuery = query || '';
+  renderBibliography();
+}
+
+function plainText(html) {
+  return html.replace(/<[^>]+>/g, '');
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"]/g, function(ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+  });
+}
+
+function renderBibliography() {
+  const list = document.getElementById('bib-list');
+  if (!list) return;
+
+  const q = appState.bibQuery.trim().toLowerCase();
+  const cat = appState.bibFilter;
+
+  const filtered = BIBLIOGRAPHY_DATA.filter(function(entry) {
+    const matchesCat = cat === 'all' || entry.cat === cat;
+    const matchesQuery = !q || plainText(entry.ref).toLowerCase().indexOf(q) !== -1;
+    return matchesCat && matchesQuery;
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="figure-card"><p style="margin:0;color:var(--on-surface-variant);">No se encontraron referencias que coincidan con “${escapeHtml(appState.bibQuery)}”. Limpie el buscador o cambie el filtro temático.</p></div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(function(entry, idx) {
+    const num = idx + 1 < 10 ? '0' + (idx + 1) : String(idx + 1);
+    return `
+      <article class="bib-item">
+        <span class="bib-num">${num}</span>
+        <p class="bib-apa">${entry.ref}</p>
+        <span class="meta-chip">${BIB_CATS[entry.cat] || ''}</span>
+      </article>
+    `;
+  }).join('');
+}
+
+// ============================================================
+// INICIALIZACIÓN DE GRÁFICOS, SCROLL-SPY Y API SHIM
+// ============================================================
+function initScrollSpy() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = ['infografia-1', 'infografia-2', 'encuesta-diagnostica', 'marco-referencias']
+    .map(function(id) { return document.getElementById(id); })
+    .filter(Boolean);
+
+  if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        const activeId = entry.target.id;
+        navLinks.forEach(function(link) {
+          link.classList.toggle('is-active', link.getAttribute('data-section') === activeId);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+  sections.forEach(function(sec) { observer.observe(sec); });
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = Object.assign({}, appState, saved);
+      }
+    } catch (e) {}
+  }
+
+  selectIcebergLayer(appState.icebergLayer || 'visible');
+  selectPhrase(appState.phraseIndex || 0);
+  selectSemiotic(appState.semioticIndex || 0);
+  selectSignal(appState.signal || 'red');
+  selectCeaArea(appState.ceaArea || 0);
+  renderDiagnosticList();
+  selectRestorative(appState.restorativePhase || 0);
+  renderDecalogue();
+  switchSurveyMode(appState.surveyMode || 'pre');
+  updateBibCounts();
+  filterBibliography(appState.bibFilter || 'all');
+  initScrollSpy();
+  document.querySelectorAll('.iceberg-layer').forEach(function(g) {
+    g.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      }
+    });
+  });
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+});
+</script>
+</body>
+</html>
